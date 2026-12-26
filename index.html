@@ -617,6 +617,68 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .rimando svg { animation: none; opacity: .75; }
 }
+
+/* --- galleria: il mirino indica, poi l'immagine si avvicina --- */
+.quadro.mirino { position: relative; overflow: hidden; cursor: zoom-out; aspect-ratio: 16 / 9; }
+.quadro.mirino img {
+  display: block; width: 100%; height: 100%; object-fit: cover;
+  transform-origin: 50% 50%;
+  transform: scale(1) translate(0, 0);
+  filter: saturate(.74) brightness(.64);
+  transition: transform 1500ms cubic-bezier(.3, .7, .3, 1) 1150ms,
+              filter 1100ms ease 1150ms;
+}
+.quadro.mirino.visto img {
+  transform: scale(var(--z, 1.6)) translate(var(--sx, 0), var(--sy, 0));
+  filter: saturate(1) brightness(1);
+}
+.quadro.mirino:hover img,
+.quadro.mirino:focus-within img {
+  transform: scale(1) translate(0, 0);
+  filter: saturate(.95) brightness(.95);
+  transition-duration: 760ms; transition-delay: 0ms;
+}
+.quadro.mirino .fuoco {
+  position: absolute; pointer-events: none; opacity: 0; z-index: 2;
+  left: calc(var(--fx) * 100%); top: calc(var(--fy) * 100%);
+  width: calc(var(--fw) * 100%); height: calc(var(--fh) * 100%);
+  transition: opacity 420ms ease;
+}
+.quadro.mirino.visto .fuoco { opacity: 1; transition-delay: 180ms; }
+.quadro.mirino.sfuma .fuoco,
+.quadro.mirino:hover .fuoco { opacity: 0; transition-duration: 520ms; transition-delay: 0ms; }
+.quadro.mirino .fuoco i {
+  position: absolute; width: 20px; height: 20px;
+  border: 2px solid #ff8a3d;
+  filter: drop-shadow(0 0 7px rgba(255, 138, 61, .55));
+}
+.quadro.mirino .fuoco i:nth-child(1) { top: 0; left: 0; border-right: 0; border-bottom: 0; }
+.quadro.mirino .fuoco i:nth-child(2) { top: 0; right: 0; border-left: 0; border-bottom: 0; }
+.quadro.mirino .fuoco i:nth-child(3) { bottom: 0; left: 0; border-right: 0; border-top: 0; }
+.quadro.mirino .fuoco i:nth-child(4) { bottom: 0; right: 0; border-left: 0; border-top: 0; }
+.quadro.mirino .etichetta-fuoco {
+  position: absolute; left: 14px; bottom: 14px; z-index: 3;
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 7px 13px; border-radius: 999px;
+  background: rgba(8, 11, 16, .84);
+  border: 1px solid rgba(255, 255, 255, .14);
+  color: #eef3f8; font-size: .82rem; font-weight: 500;
+  opacity: 0; transform: translateY(4px);
+  backdrop-filter: blur(7px);
+  transition: opacity 480ms ease, transform 480ms ease;
+}
+.quadro.mirino .etichetta-fuoco::before {
+  content: ''; flex: none; width: 9px; height: 9px;
+  border: 1.6px solid #ff8a3d; border-radius: 2px;
+}
+.quadro.mirino.visto .etichetta-fuoco { opacity: 1; transform: none; transition-delay: 2500ms; }
+.quadro.mirino:hover .etichetta-fuoco,
+.quadro.mirino:focus-within .etichetta-fuoco { opacity: 0; transition-delay: 0ms; }
+@media (prefers-reduced-motion: reduce) {
+  .quadro.mirino img { transform: none; filter: none; transition: none; }
+  .quadro.mirino .fuoco { display: none; }
+  .quadro.mirino .etichetta-fuoco { opacity: 1; transform: none; transition: none; }
+}
 </style>
 </head>
 <body>
@@ -997,8 +1059,10 @@ body {
             <span class="segno-piccolo" data-i18n="vetr1.s3">Squadre schierate</span>
           </div>
         </div>
-        <div class="quadro">
+        <div class="quadro mirino" style="--z:1.4; --sx:-8%; --sy:1.9%; --fx:.36; --fy:.10; --fw:.44; --fh:.76">
           <img src="img/sargest-3d.jpg" alt="Vista tridimensionale della mappa con le squadre schierate" loading="lazy" width="1280" height="696">
+          <div class="fuoco"><i></i><i></i><i></i><i></i></div>
+          <span class="etichetta-fuoco" data-i18n="gall.f1">Zone, segnaposti e campo base</span>
         </div>
       </div>
 
@@ -1013,8 +1077,10 @@ body {
             <span class="segno-piccolo" data-i18n="vetr2.s3">Gestori delle risorse</span>
           </div>
         </div>
-        <div class="quadro">
+        <div class="quadro mirino" style="--z:1.67; --sx:-11%; --sy:-15%; --fx:.375; --fy:.345; --fw:.47; --fh:.62">
           <img src="img/sargest-sessione.jpg" alt="Composizione delle squadre con le persone e le risorse" loading="lazy" width="1280" height="696">
+          <div class="fuoco"><i></i><i></i><i></i><i></i></div>
+          <span class="etichetta-fuoco" data-i18n="gall.f2">Le squadre, con chi c&rsquo;&egrave; dentro</span>
         </div>
       </div>
 
@@ -1029,8 +1095,10 @@ body {
             <span class="segno-piccolo" data-i18n="vetr3.s3">Tracce percorse</span>
           </div>
         </div>
-        <div class="quadro">
+        <div class="quadro mirino" style="--z:1.9; --sx:23.7%; --sy:-18%; --fx:.01; --fy:.40; --fw:.33; --fh:.52">
           <img src="img/sardroid-server.jpg" alt="Elenco dei dispositivi sul terreno e mappa" loading="lazy" width="1280" height="744">
+          <div class="fuoco"><i></i><i></i><i></i><i></i></div>
+          <span class="etichetta-fuoco" data-i18n="gall.f3">Posizione, quota, carica</span>
         </div>
       </div>
 
@@ -1366,6 +1434,9 @@ const VOCI = {
     'pie.privacy_sard': 'Privacy policy \u2014 Sardroid',
     'pie.privacy_scan': 'Privacy policy \u2014 SARGest Scanner',
     'pie.contatti': 'Contatti',
+        'gall.f1': 'Zone, segnaposti e campo base',
+    'gall.f2': 'Le squadre, con chi c\u2019\u00e8 dentro',
+    'gall.f3': 'Posizione, quota, carica',
     'pie.chiusa': 'SARDroid \u2014 strumenti liberi per chi cerca e soccorre.',
     'uff.etichetta': 'Software interno',
     'uff.titolo': 'Software per la sala operativa',
@@ -1499,6 +1570,9 @@ const VOCI = {
     'pie.privacy_sard': 'Privacy policy \u2014 Sardroid',
     'pie.privacy_scan': 'Privacy policy \u2014 SARGest Scanner',
     'pie.contatti': 'Contact',
+        'gall.f1': 'Zones, markers and base camp',
+    'gall.f2': 'The teams, and who is in them',
+    'gall.f3': 'Position, altitude, battery',
     'pie.chiusa': 'SARDroid \u2014 free tools for search and rescue.',
     'uff.etichetta': 'Internal software',
     'uff.titolo': 'Software for the control room',
@@ -1632,6 +1706,9 @@ const VOCI = {
     'pie.privacy_sard': 'Pol\u00edtica de privacidad \u2014 Sardroid',
     'pie.privacy_scan': 'Pol\u00edtica de privacidad \u2014 SARGest Scanner',
     'pie.contatti': 'Contacto',
+        'gall.f1': 'Zonas, marcadores y campo base',
+    'gall.f2': 'Los equipos, y qui\u00e9n est\u00e1 en ellos',
+    'gall.f3': 'Posici\u00f3n, altitud, bater\u00eda',
     'pie.chiusa': 'SARDroid \u2014 herramientas libres para quien busca y rescata.',
     'uff.etichetta': 'Software interno',
     'uff.titolo': 'Software para la sala operativa',
@@ -1780,6 +1857,25 @@ function applica(lg) {
     n.style.transitionDelay = (Math.min(i % 4, 3) * 70) + 'ms';
     osservatore.observe(n);
   });
+})();
+
+/* ---------- galleria: prima il mirino, poi l'avvicinamento ---------- */
+(function mirino() {
+  const quadri = document.querySelectorAll('.quadro.mirino');
+  if (!quadri.length) return;
+  const parti = function (q) {
+    if (q.dataset.partito) return;
+    q.dataset.partito = '1';
+    q.classList.add('visto');
+    setTimeout(function () { q.classList.add('sfuma'); }, 1150);
+  };
+  if (!('IntersectionObserver' in window)) { quadri.forEach(parti); return; }
+  const oss = new IntersectionObserver(function (voci) {
+    voci.forEach(function (v) {
+      if (v.isIntersecting) { parti(v.target); oss.unobserve(v.target); }
+    });
+  }, { threshold: 0.42 });
+  quadri.forEach(function (q) { oss.observe(q); });
 })();
 
 /* ---------- numeri che salgono ---------- */
