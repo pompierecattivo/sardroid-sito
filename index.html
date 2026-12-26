@@ -577,6 +577,46 @@ body {
 }
 
 .resto-famiglia .elenco-app { margin: 0; }
+
+/* ---------- rimando alla sezione d'ufficio ---------- */
+.rimando { margin: 26px 0 0; }
+
+.rimando a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 17px;
+  border: 1px solid rgba(255, 255, 255, .13);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .035);
+  color: #c7d0dc;
+  font-size: .9rem;
+  font-weight: 500;
+  line-height: 1.35;
+  text-decoration: none;
+  transition: color 220ms ease, border-color 220ms ease, background 220ms ease;
+}
+
+.rimando a:hover,
+.rimando a:focus-visible {
+  color: #fff;
+  border-color: rgba(255, 255, 255, .3);
+  background: rgba(255, 255, 255, .07);
+}
+
+.rimando svg {
+  flex: none;
+  animation: scendi 2.4s ease-in-out infinite;
+}
+
+@keyframes scendi {
+  0%, 62%, 100% { transform: translateY(0); opacity: .55; }
+  80%           { transform: translateY(3px); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rimando svg { animation: none; opacity: .75; }
+}
 </style>
 </head>
 <body>
@@ -587,6 +627,7 @@ body {
     <nav class="navigazione">
       <a class="voce" href="#programmi" data-i18n="nav.programmi">Programmi</a>
       <a class="voce" href="#vedere" data-i18n="nav.vedere">Schermate</a>
+      <a class="voce" href="#ufficio" data-i18n="nav.ufficio">Per l&rsquo;ufficio</a>
       <a class="voce" href="#funziona" data-i18n="nav.funziona">Come funziona</a>
       <div class="lingua">
         <button class="lingua-tasto" id="linguaTasto" aria-haspopup="true" aria-expanded="false">
@@ -609,6 +650,12 @@ body {
         <a class="tasto tasto-pieno" href="#programmi" data-i18n="apertura.vedi">Vedi i programmi</a>
         <a class="tasto tasto-vuoto" href="#funziona" data-i18n="apertura.come">Come funziona</a>
       </div>
+      <p class="rimando entra">
+        <a href="#ufficio">
+          <span data-i18n="apertura.rimando">E pi&ugrave; sotto: il software che ho scritto per la sala operativa dove lavoro</span>
+          <svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M6.5 2v9M3 7.5l3.5 3.5L10 7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </p>
     </div>
     <div class="scena entra">
 <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mappa con le squadre schierate">
@@ -1245,6 +1292,8 @@ const VOCI = {
   it: {
     'nav.programmi': 'Programmi',
     'nav.vedere': 'Schermate',
+    'nav.ufficio': 'Per l\u2019ufficio',
+    'apertura.rimando': 'E pi\u00f9 sotto: il software che ho scritto per la sala operativa dove lavoro',
     'nav.funziona': 'Come funziona',
     'apertura.insegna': 'Gratuiti e in uso sul campo',
     'apertura.titolo': 'Sapere dov\u2019\u00e8 ciascuno, <em>mentre serve saperlo</em>.',
@@ -1376,6 +1425,8 @@ const VOCI = {
   en: {
     'nav.programmi': 'Programs',
     'nav.vedere': 'Screenshots',
+    'nav.ufficio': 'For the office',
+    'apertura.rimando': 'And further down: the software I wrote for the control room where I work',
     'nav.funziona': 'How it works',
     'apertura.insegna': 'Free, and in use in the field',
     'apertura.titolo': 'Know where everyone is, <em>while it matters</em>.',
@@ -1507,6 +1558,8 @@ const VOCI = {
   es: {
     'nav.programmi': 'Programas',
     'nav.vedere': 'Pantallas',
+    'nav.ufficio': 'Para la oficina',
+    'apertura.rimando': 'Y m\u00e1s abajo: el software que he escrito para la sala operativa donde trabajo',
     'nav.funziona': 'C\u00f3mo funciona',
     'apertura.insegna': 'Gratuitos y en uso sobre el terreno',
     'apertura.titolo': 'Saber d\u00f3nde est\u00e1 cada uno, <em>cuando hace falta saberlo</em>.',
