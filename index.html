@@ -463,6 +463,120 @@ body {
   color: var(--nebbia); border-radius: 100px; padding: 4px 11px;
 }
 
+
+/* ---------- avvicinamento sul dettaglio ---------- */
+.quadro.avvicina { position: relative; cursor: zoom-out; aspect-ratio: 16 / 9; }
+
+.quadro.avvicina img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform-origin: 50% 50%;
+  transform: scale(1) translate(0, 0);
+  transition: transform 2400ms cubic-bezier(.24, .64, .32, 1);
+  will-change: transform;
+}
+
+/* entrando in vista si avvicina al dettaglio di cui parla il testo */
+.quadro.avvicina.visto img {
+  transform: scale(var(--z, 1.6)) translate(var(--sx, 0), var(--sy, 0));
+}
+
+/* col puntatore sopra torna all'insieme */
+.quadro.avvicina:hover img,
+.quadro.avvicina:focus-within img {
+  transform: scale(1) translate(0, 0);
+  transition-duration: 820ms;
+}
+
+/* etichetta che dice cosa si sta guardando */
+.quadro.avvicina .etichetta-fuoco {
+  position: absolute;
+  left: 13px;
+  bottom: 13px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: rgba(10, 13, 17, .84);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #fff;
+  font-size: .76rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: .005em;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 500ms ease 1450ms, transform 500ms ease 1450ms;
+  pointer-events: none;
+}
+
+.quadro.avvicina .etichetta-fuoco::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border: 1.6px solid currentColor;
+  border-radius: 2px;
+  opacity: .7;
+}
+
+.quadro.avvicina.visto .etichetta-fuoco { opacity: 1; transform: none; }
+.quadro.avvicina:hover .etichetta-fuoco { opacity: 0; transition-delay: 0ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .quadro.avvicina img,
+  .quadro.avvicina.visto img,
+  .quadro.avvicina:hover img { transform: none; transition: none; }
+  .quadro.avvicina .etichetta-fuoco { opacity: 1; transform: none; transition-delay: 0ms; }
+}
+
+/* ---------- striscia piccola ---------- */
+.striscia {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(15px, 2vw, 28px);
+  margin-top: clamp(42px, 6vw, 76px);
+}
+
+@media (max-width: 780px) { .striscia { grid-template-columns: 1fr; } }
+
+.striscia figure {
+  margin: 0;
+  display: grid;
+  grid-template-rows: auto 1fr;   /* didascalie allineate fra loro */
+}
+
+.striscia img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 16 / 6.2;
+  object-fit: cover;
+  object-position: 0 0;
+  border-radius: 12px;
+  border: 1px solid var(--grafite);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, .34);
+}
+
+.striscia figcaption {
+  margin-top: 11px;
+  font-size: .82rem;
+  line-height: 1.5;
+  opacity: .7;
+}
+
+/* ---------- il resto della famiglia ---------- */
+.resto-famiglia { margin-top: clamp(46px, 6vw, 80px); }
+
+.resto-famiglia h4 {
+  margin: 0 0 18px;
+  font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+}
+
+.resto-famiglia .elenco-app { margin: 0; }
 </style>
 </head>
 <body>
@@ -894,6 +1008,137 @@ body {
   </div>
 </section>
 
+<section class="sezione" id="ufficio">
+  <div class="riga">
+    <div class="intestazione entra">
+      <p class="etichetta" data-i18n="uff.etichetta">Software interno</p>
+      <h2 data-i18n="uff.titolo">Software per la sala operativa</h2>
+      <p data-i18n="uff.occhiello">Una famiglia di applicazioni web, progettata, sviluppata e mantenuta da una sola persona, in uso ogni giorno in un ufficio del soccorso pubblico.</p>
+    </div>
+
+    <div class="punti-forza">
+      <div class="punto entra">
+        <h4 data-i18n="uff.p1.titolo">Un solo accesso</h4>
+        <p data-i18n="uff.p1.testo">Si entra una volta e si lavora su tutte le applicazioni. Nessuna password diversa per ogni programma.</p>
+      </div>
+      <div class="punto entra">
+        <h4 data-i18n="uff.p2.titolo">Nel browser, senza installare</h4>
+        <p data-i18n="uff.p2.testo">Funzionano su qualsiasi computer dell&rsquo;ufficio, e sul telefono quando serve. Niente da installare su ogni postazione.</p>
+      </div>
+      <div class="punto entra">
+        <h4 data-i18n="uff.p3.titolo">Scritte sul posto</h4>
+        <p data-i18n="uff.p3.testo">Nate dai problemi reali di chi le usa, e cambiate quando il lavoro cambia. Non sono prodotti adattati da altro.</p>
+      </div>
+      <div class="punto entra">
+        <h4 data-i18n="uff.p4.titolo">In servizio, non in prova</h4>
+        <p data-i18n="uff.p4.testo">Usate ogni giorno da chi fa turni, gestisce mezzi e segue procedure. Non sono prototipi.</p>
+      </div>
+    </div>
+
+    <div class="vetrina vetrina-ufficio">
+
+      <div class="lastra entra">
+        <div class="testo">
+          <p class="occhio">FlexFlow</p>
+          <h3 data-i18n="uff.v1.titolo">La procedura si disegna, non si scrive</h3>
+          <p data-i18n="uff.v1.testo">Ogni procedura &egrave; un percorso di passi collegati, con i bivi dove la risposta cambia il seguito. Si costruisce trascinando i riquadri, e il programma avverte se il percorso non torna. Chi poi la esegue non legge un documento: segue i passi, uno dopo l&rsquo;altro.</p>
+          <div class="segni">
+            <span class="segno-piccolo" data-i18n="uff.v1.s1">Passi collegati</span>
+            <span class="segno-piccolo" data-i18n="uff.v1.s2">Bivi con risposta</span>
+            <span class="segno-piccolo" data-i18n="uff.v1.s3">Controllo del percorso</span>
+          </div>
+        </div>
+        <div class="quadro avvicina entra" style="--z:1.72; --sx:-20.9%; --sy:5.8%">
+          <img src="img/uff-costruttore.jpg" alt="Costruttore di una procedura: i passi collegati fra loro e i bivi del percorso" loading="lazy" width="1280" height="762">
+          <span class="etichetta-fuoco" data-i18n="uff.v1.fuoco">I bivi del percorso</span>
+        </div>
+      </div>
+
+      <div class="lastra rovescia entra">
+        <div class="testo">
+          <p class="occhio">FlexFlow</p>
+          <h3 data-i18n="uff.v2.titolo">A che punto siamo, adesso</h3>
+          <p data-i18n="uff.v2.testo">Dentro un&rsquo;attivit&agrave; si vede quanti passi sono fatti e quali restano, chi l&rsquo;ha aperta, e il diario di quello che &egrave; successo &mdash; ogni voce con l&rsquo;ora e il nome di chi l&rsquo;ha scritta. Il diario esce in PDF senza ricopiare niente.</p>
+          <div class="segni">
+            <span class="segno-piccolo" data-i18n="uff.v2.s1">Avanzamento a vista</span>
+            <span class="segno-piccolo" data-i18n="uff.v2.s2">Ora e autore di ogni voce</span>
+            <span class="segno-piccolo" data-i18n="uff.v2.s3">Esce in PDF</span>
+          </div>
+        </div>
+        <div class="quadro avvicina entra" style="--z:2; --sx:10%; --sy:-25%">
+          <img src="img/uff-attivita.jpg" alt="Un&rsquo;attivit&agrave; in corso con il diario e l&rsquo;avanzamento dei passi" loading="lazy" width="1280" height="762">
+          <span class="etichetta-fuoco" data-i18n="uff.v2.fuoco">Il diario, con ora e autore</span>
+        </div>
+      </div>
+
+      <div class="lastra entra">
+        <div class="testo">
+          <p class="occhio">GOP</p>
+          <h3 data-i18n="uff.v3.titolo">Chi &egrave; partito, chi &egrave; sul posto</h3>
+          <p data-i18n="uff.v3.testo">Ogni squadra mandata su un intervento ha il suo stato, e lo stato cambia mentre la giornata va avanti: allertata, partita, sul posto, in rientro. Si filtra per intervento, per sede di partenza, per tipo di risorsa &mdash; comprese quelle aeree.</p>
+          <div class="segni">
+            <span class="segno-piccolo" data-i18n="uff.v3.s1">Stati che avanzano</span>
+            <span class="segno-piccolo" data-i18n="uff.v3.s2">Filtri per intervento e sede</span>
+            <span class="segno-piccolo" data-i18n="uff.v3.s3">Risorse aeree</span>
+          </div>
+        </div>
+        <div class="quadro avvicina entra" style="--z:1.6; --sx:-7%; --sy:2%">
+          <img src="img/uff-schieramenti.jpg" alt="Elenco degli schieramenti con lo stato di ogni squadra" loading="lazy" width="1280" height="762">
+          <span class="etichetta-fuoco" data-i18n="uff.v3.fuoco">Lo stato di ogni squadra</span>
+        </div>
+      </div>
+
+      <div class="lastra rovescia entra">
+        <div class="testo">
+          <p class="occhio">GOP</p>
+          <h3 data-i18n="uff.v4.titolo">L&rsquo;intervento in una schermata</h3>
+          <p data-i18n="uff.v4.testo">Le squadre impegnate in alto, il diario sotto, i conti a destra: quanti moduli, quanti mezzi, quante sedi coinvolte. Gli interventi non si aprono a mano: nascono dalla procedura di FlexFlow, cos&igrave; quello che &egrave; stato deciso e quello che sta succedendo restano la stessa cosa.</p>
+          <div class="segni">
+            <span class="segno-piccolo" data-i18n="uff.v4.s1">Squadre e diario insieme</span>
+            <span class="segno-piccolo" data-i18n="uff.v4.s2">Conti aggiornati</span>
+            <span class="segno-piccolo" data-i18n="uff.v4.s3">Nasce dalla procedura</span>
+          </div>
+        </div>
+        <div class="quadro avvicina entra" style="--z:1.67; --sx:1%; --sy:12%">
+          <img src="img/uff-intervento.jpg" alt="Un intervento in corso con le squadre impegnate, il diario e le statistiche" loading="lazy" width="1280" height="762">
+          <span class="etichetta-fuoco" data-i18n="uff.v4.fuoco">Le squadre impegnate</span>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="striscia entra">
+      <figure>
+        <img src="img/uff-procedure.jpg" alt="Elenco delle procedure con categoria, settore e numero di passi" loading="lazy" width="845" height="320">
+        <figcaption data-i18n="uff.s1">Le procedure dell&rsquo;ufficio, ciascuna con i suoi passi e il suo stato</figcaption>
+      </figure>
+      <figure>
+        <img src="img/uff-elenco.jpg" alt="Elenco delle attivit&agrave; con stato, settore e priorit&agrave;" loading="lazy" width="845" height="320">
+        <figcaption data-i18n="uff.s2">Le attivit&agrave; aperte: non solo emergenze, anche materiali, mezzi, formazione</figcaption>
+      </figure>
+      <figure>
+        <img src="img/uff-quadro.jpg" alt="Quadro di insieme con le emergenze attive e l&rsquo;impiego per sede" loading="lazy" width="896" height="274">
+        <figcaption data-i18n="uff.s3">Il quadro d&rsquo;insieme: cosa &egrave; aperto, chi &egrave; impegnato, dove</figcaption>
+      </figure>
+    </div>
+
+    <div class="resto-famiglia entra">
+      <h4 data-i18n="uff.resto.titolo">E il resto della famiglia</h4>
+      <ul class="elenco-app">
+        <li><strong data-i18n="uff.a3.nome">Turni</strong> <span data-i18n="uff.a3.testo">&mdash; chi c&rsquo;&egrave; oggi, chi c&rsquo;&egrave; domani, chi manca.</span></li>
+        <li><strong data-i18n="uff.a4.nome">Mezzi speciali</strong> <span data-i18n="uff.a4.testo">&mdash; dove sono, in che stato, chi li ha in carico.</span></li>
+        <li><strong data-i18n="uff.a5.nome">Registro generale</strong> <span data-i18n="uff.a5.testo">&mdash; quello che entra e quello che esce, annotato e ritrovabile.</span></li>
+        <li><strong data-i18n="uff.a6.nome">Sinottico</strong> <span data-i18n="uff.a6.testo">&mdash; una schermata sola, da guardare da lontano.</span></li>
+        <li><strong data-i18n="uff.a7.nome">Cruscotto</strong> <span data-i18n="uff.a7.testo">&mdash; la pagina da cui si parte: moduli, collegamenti, e il resto a portata.</span></li>
+        <li><strong data-i18n="uff.a8.nome">Officina documenti</strong> <span data-i18n="uff.a8.testo">&mdash; i modelli dei documenti, rivisti, aggiornati e tenuti in ordine.</span></li>
+        <li><strong data-i18n="uff.a9.nome">Planner, rubrica, prenotazioni</strong> <span data-i18n="uff.a9.testo">&mdash; le cose piccole che fanno perdere tempo.</span></li>
+      </ul>
+    </div>
+
+    <p class="nota-chiusa entra" data-i18n="uff.chiusa">Software interno, non in vendita n&eacute; distribuito. Le schermate usano dati inventati.</p>
+  </div>
+</section>
+
 <section class="sezione" id="funziona">
   <div class="riga">
     <div class="intestazione entra">
@@ -1072,7 +1317,61 @@ const VOCI = {
     'pie.privacy_sard': 'Privacy policy \u2014 Sardroid',
     'pie.privacy_scan': 'Privacy policy \u2014 SARGest Scanner',
     'pie.contatti': 'Contatti',
-    'pie.chiusa': 'SARDroid \u2014 strumenti liberi per chi cerca e soccorre.'
+    'pie.chiusa': 'SARDroid \u2014 strumenti liberi per chi cerca e soccorre.',
+    'uff.etichetta': 'Software interno',
+    'uff.titolo': 'Software per la sala operativa',
+    'uff.occhiello': 'Una famiglia di applicazioni web, progettata, sviluppata e mantenuta da una sola persona, in uso ogni giorno in un ufficio del soccorso pubblico.',
+    'uff.p1.titolo': 'Un solo accesso',
+    'uff.p1.testo': 'Si entra una volta e si lavora su tutte le applicazioni. Nessuna password diversa per ogni programma.',
+    'uff.p2.titolo': 'Nel browser, senza installare',
+    'uff.p2.testo': 'Funzionano su qualsiasi computer dell\u2019ufficio, e sul telefono quando serve. Niente da installare su ogni postazione.',
+    'uff.p3.titolo': 'Scritte sul posto',
+    'uff.p3.testo': 'Nate dai problemi reali di chi le usa, e cambiate quando il lavoro cambia. Non sono prodotti adattati da altro.',
+    'uff.p4.titolo': 'In servizio, non in prova',
+    'uff.p4.testo': 'Usate ogni giorno da chi fa turni, gestisce mezzi e segue procedure. Non sono prototipi.',
+    'uff.v1.titolo': 'La procedura si disegna, non si scrive',
+    'uff.v1.testo': 'Ogni procedura \u00e8 un percorso di passi collegati, con i bivi dove la risposta cambia il seguito. Si costruisce trascinando i riquadri, e il programma avverte se il percorso non torna. Chi poi la esegue non legge un documento: segue i passi, uno dopo l\u2019altro.',
+    'uff.v1.s1': 'Passi collegati',
+    'uff.v1.s2': 'Bivi con risposta',
+    'uff.v1.s3': 'Controllo del percorso',
+    'uff.v1.fuoco': 'I bivi del percorso',
+    'uff.v2.titolo': 'A che punto siamo, adesso',
+    'uff.v2.testo': 'Dentro un\u2019attivit\u00e0 si vede quanti passi sono fatti e quali restano, chi l\u2019ha aperta, e il diario di quello che \u00e8 successo \u2014 ogni voce con l\u2019ora e il nome di chi l\u2019ha scritta. Il diario esce in PDF senza ricopiare niente.',
+    'uff.v2.s1': 'Avanzamento a vista',
+    'uff.v2.s2': 'Ora e autore di ogni voce',
+    'uff.v2.s3': 'Esce in PDF',
+    'uff.v2.fuoco': 'Il diario, con ora e autore',
+    'uff.v3.titolo': 'Chi \u00e8 partito, chi \u00e8 sul posto',
+    'uff.v3.testo': 'Ogni squadra mandata su un intervento ha il suo stato, e lo stato cambia mentre la giornata va avanti: allertata, partita, sul posto, in rientro. Si filtra per intervento, per sede di partenza, per tipo di risorsa \u2014 comprese quelle aeree.',
+    'uff.v3.s1': 'Stati che avanzano',
+    'uff.v3.s2': 'Filtri per intervento e sede',
+    'uff.v3.s3': 'Risorse aeree',
+    'uff.v3.fuoco': 'Lo stato di ogni squadra',
+    'uff.v4.titolo': 'L\u2019intervento in una schermata',
+    'uff.v4.testo': 'Le squadre impegnate in alto, il diario sotto, i conti a destra: quanti moduli, quanti mezzi, quante sedi coinvolte. Gli interventi non si aprono a mano: nascono dalla procedura di FlexFlow, cos\u00ec quello che \u00e8 stato deciso e quello che sta succedendo restano la stessa cosa.',
+    'uff.v4.s1': 'Squadre e diario insieme',
+    'uff.v4.s2': 'Conti aggiornati',
+    'uff.v4.s3': 'Nasce dalla procedura',
+    'uff.v4.fuoco': 'Le squadre impegnate',
+    'uff.s1': 'Le procedure dell\u2019ufficio, ciascuna con i suoi passi e il suo stato',
+    'uff.s2': 'Le attivit\u00e0 aperte: non solo emergenze, anche materiali, mezzi, formazione',
+    'uff.s3': 'Il quadro d\u2019insieme: cosa \u00e8 aperto, chi \u00e8 impegnato, dove',
+    'uff.resto.titolo': 'E il resto della famiglia',
+    'uff.a3.nome': 'Turni',
+    'uff.a3.testo': '\u2014 chi c\u2019\u00e8 oggi, chi c\u2019\u00e8 domani, chi manca.',
+    'uff.a4.nome': 'Mezzi speciali',
+    'uff.a4.testo': '\u2014 dove sono, in che stato, chi li ha in carico.',
+    'uff.a5.nome': 'Registro generale',
+    'uff.a5.testo': '\u2014 quello che entra e quello che esce, annotato e ritrovabile.',
+    'uff.a6.nome': 'Sinottico',
+    'uff.a6.testo': '\u2014 una schermata sola, da guardare da lontano.',
+    'uff.a7.nome': 'Cruscotto',
+    'uff.a7.testo': '\u2014 la pagina da cui si parte: moduli, collegamenti, e il resto a portata.',
+    'uff.a8.nome': 'Officina documenti',
+    'uff.a8.testo': '\u2014 i modelli dei documenti, rivisti, aggiornati e tenuti in ordine.',
+    'uff.a9.nome': 'Planner, rubrica, prenotazioni',
+    'uff.a9.testo': '\u2014 le cose piccole che fanno perdere tempo.',
+    'uff.chiusa': 'Software interno, non in vendita n\u00e9 distribuito. Le schermate usano dati inventati.'
   },
   en: {
     'nav.programmi': 'Programs',
@@ -1149,7 +1448,61 @@ const VOCI = {
     'pie.privacy_sard': 'Privacy policy \u2014 Sardroid',
     'pie.privacy_scan': 'Privacy policy \u2014 SARGest Scanner',
     'pie.contatti': 'Contact',
-    'pie.chiusa': 'SARDroid \u2014 free tools for search and rescue.'
+    'pie.chiusa': 'SARDroid \u2014 free tools for search and rescue.',
+    'uff.etichetta': 'Internal software',
+    'uff.titolo': 'Software for the control room',
+    'uff.occhiello': 'A family of web applications, designed, built and maintained by one person, in daily use at a public emergency service office.',
+    'uff.p1.titolo': 'One sign-in',
+    'uff.p1.testo': 'You sign in once and work across every application. No separate password for each programme.',
+    'uff.p2.titolo': 'In the browser, nothing to install',
+    'uff.p2.testo': 'They run on any office computer, and on a phone when needed. Nothing to install on each workstation.',
+    'uff.p3.titolo': 'Written on site',
+    'uff.p3.testo': 'Born from the real problems of the people who use them, and changed when the work changes. Not products adapted from something else.',
+    'uff.p4.titolo': 'In service, not on trial',
+    'uff.p4.testo': 'Used every day by the people who work shifts, manage vehicles and follow procedures. These are not prototypes.',
+    'uff.v1.titolo': 'A procedure is drawn, not written',
+    'uff.v1.testo': 'Each procedure is a path of linked steps, with forks where the answer changes what comes next. You build it by dragging the boxes, and the programme warns you if the path does not add up. Whoever runs it later does not read a document: they follow the steps, one after another.',
+    'uff.v1.s1': 'Linked steps',
+    'uff.v1.s2': 'Forks with answers',
+    'uff.v1.s3': 'Path validation',
+    'uff.v1.fuoco': 'The forks in the path',
+    'uff.v2.titolo': 'Where we stand, right now',
+    'uff.v2.testo': 'Open an activity and you see how many steps are done and which remain, who opened it, and the log of what happened \u2014 every entry with the time and the name of whoever wrote it. The log exports to PDF with nothing to retype.',
+    'uff.v2.s1': 'Progress at a glance',
+    'uff.v2.s2': 'Time and author on every entry',
+    'uff.v2.s3': 'Exports to PDF',
+    'uff.v2.fuoco': 'The log, with time and author',
+    'uff.v3.titolo': 'Who has left, who is on scene',
+    'uff.v3.testo': 'Every team sent to an incident has its own status, and that status moves as the day goes on: alerted, departed, on scene, returning. You can filter by incident, by home station, by type of resource \u2014 aircraft included.',
+    'uff.v3.s1': 'Statuses that move',
+    'uff.v3.s2': 'Filters by incident and station',
+    'uff.v3.s3': 'Air resources',
+    'uff.v3.fuoco': 'The status of every team',
+    'uff.v4.titolo': 'The incident on one screen',
+    'uff.v4.testo': 'The teams committed at the top, the log below, the counts on the right: how many units, how many vehicles, how many stations involved. Incidents are not opened by hand: they come from the FlexFlow procedure, so what was decided and what is happening stay the same thing.',
+    'uff.v4.s1': 'Teams and log together',
+    'uff.v4.s2': 'Counts kept current',
+    'uff.v4.s3': 'Born from the procedure',
+    'uff.v4.fuoco': 'The teams committed',
+    'uff.s1': 'The office procedures, each with its steps and its status',
+    'uff.s2': 'The open activities: not only emergencies \u2014 supplies, vehicles, training too',
+    'uff.s3': 'The overall picture: what is open, who is committed, where',
+    'uff.resto.titolo': 'And the rest of the family',
+    'uff.a3.nome': 'Shifts',
+    'uff.a3.testo': '\u2014 who is on today, who is on tomorrow, who is missing.',
+    'uff.a4.nome': 'Special vehicles',
+    'uff.a4.testo': '\u2014 where they are, what state they are in, who is responsible for them.',
+    'uff.a5.nome': 'General register',
+    'uff.a5.testo': '\u2014 what comes in and what goes out, recorded and findable.',
+    'uff.a6.nome': 'Wall display',
+    'uff.a6.testo': '\u2014 a single screen, made to be read from across the room.',
+    'uff.a7.nome': 'Home page',
+    'uff.a7.testo': '\u2014 the page you start from: forms, links, and the rest within reach.',
+    'uff.a8.nome': 'Document workshop',
+    'uff.a8.testo': '\u2014 the document templates, revised, updated and kept in order.',
+    'uff.a9.nome': 'Planner, directory, bookings',
+    'uff.a9.testo': '\u2014 the small things that eat up time.',
+    'uff.chiusa': 'Internal software, not for sale and not distributed. The screenshots use invented data.'
   },
   es: {
     'nav.programmi': 'Programas',
@@ -1226,7 +1579,61 @@ const VOCI = {
     'pie.privacy_sard': 'Pol\u00edtica de privacidad \u2014 Sardroid',
     'pie.privacy_scan': 'Pol\u00edtica de privacidad \u2014 SARGest Scanner',
     'pie.contatti': 'Contacto',
-    'pie.chiusa': 'SARDroid \u2014 herramientas libres para quien busca y rescata.'
+    'pie.chiusa': 'SARDroid \u2014 herramientas libres para quien busca y rescata.',
+    'uff.etichetta': 'Software interno',
+    'uff.titolo': 'Software para la sala operativa',
+    'uff.occhiello': 'Una familia de aplicaciones web, dise\u00f1ada, desarrollada y mantenida por una sola persona, en uso diario en una oficina del servicio p\u00fablico de emergencias.',
+    'uff.p1.titolo': 'Un solo acceso',
+    'uff.p1.testo': 'Se entra una vez y se trabaja en todas las aplicaciones. Ninguna contrase\u00f1a distinta para cada programa.',
+    'uff.p2.titolo': 'En el navegador, sin instalar',
+    'uff.p2.testo': 'Funcionan en cualquier ordenador de la oficina, y en el m\u00f3vil cuando hace falta. Nada que instalar en cada puesto.',
+    'uff.p3.titolo': 'Escritas sobre el terreno',
+    'uff.p3.testo': 'Nacidas de los problemas reales de quien las usa, y cambiadas cuando cambia el trabajo. No son productos adaptados de otra cosa.',
+    'uff.p4.titolo': 'En servicio, no a prueba',
+    'uff.p4.testo': 'Usadas cada d\u00eda por quien hace turnos, gestiona veh\u00edculos y sigue procedimientos. No son prototipos.',
+    'uff.v1.titolo': 'El procedimiento se dibuja, no se escribe',
+    'uff.v1.testo': 'Cada procedimiento es un recorrido de pasos enlazados, con bifurcaciones donde la respuesta cambia lo que viene despu\u00e9s. Se construye arrastrando los recuadros, y el programa avisa si el recorrido no cuadra. Quien luego lo ejecuta no lee un documento: sigue los pasos, uno tras otro.',
+    'uff.v1.s1': 'Pasos enlazados',
+    'uff.v1.s2': 'Bifurcaciones con respuesta',
+    'uff.v1.s3': 'Control del recorrido',
+    'uff.v1.fuoco': 'Las bifurcaciones del recorrido',
+    'uff.v2.titolo': 'En qu\u00e9 punto estamos, ahora',
+    'uff.v2.testo': 'Al abrir una actividad se ve cu\u00e1ntos pasos est\u00e1n hechos y cu\u00e1les quedan, qui\u00e9n la abri\u00f3, y el diario de lo que ha pasado \u2014 cada entrada con la hora y el nombre de quien la escribi\u00f3. El diario sale en PDF sin copiar nada a mano.',
+    'uff.v2.s1': 'Avance a la vista',
+    'uff.v2.s2': 'Hora y autor en cada entrada',
+    'uff.v2.s3': 'Sale en PDF',
+    'uff.v2.fuoco': 'El diario, con hora y autor',
+    'uff.v3.titolo': 'Qui\u00e9n ha salido, qui\u00e9n est\u00e1 en el lugar',
+    'uff.v3.testo': 'Cada equipo enviado a una intervenci\u00f3n tiene su estado, y ese estado avanza a lo largo del d\u00eda: alertado, salido, en el lugar, de regreso. Se filtra por intervenci\u00f3n, por parque de salida, por tipo de recurso \u2014 incluidos los a\u00e9reos.',
+    'uff.v3.s1': 'Estados que avanzan',
+    'uff.v3.s2': 'Filtros por intervenci\u00f3n y parque',
+    'uff.v3.s3': 'Recursos a\u00e9reos',
+    'uff.v3.fuoco': 'El estado de cada equipo',
+    'uff.v4.titolo': 'La intervenci\u00f3n en una pantalla',
+    'uff.v4.testo': 'Los equipos desplegados arriba, el diario debajo, las cuentas a la derecha: cu\u00e1ntas unidades, cu\u00e1ntos veh\u00edculos, cu\u00e1ntos parques implicados. Las intervenciones no se abren a mano: nacen del procedimiento de FlexFlow, as\u00ed lo que se ha decidido y lo que est\u00e1 pasando siguen siendo lo mismo.',
+    'uff.v4.s1': 'Equipos y diario juntos',
+    'uff.v4.s2': 'Cuentas al d\u00eda',
+    'uff.v4.s3': 'Nace del procedimiento',
+    'uff.v4.fuoco': 'Los equipos desplegados',
+    'uff.s1': 'Los procedimientos de la oficina, cada uno con sus pasos y su estado',
+    'uff.s2': 'Las actividades abiertas: no solo emergencias \u2014 tambi\u00e9n material, veh\u00edculos, formaci\u00f3n',
+    'uff.s3': 'El cuadro de conjunto: qu\u00e9 est\u00e1 abierto, qui\u00e9n est\u00e1 ocupado, d\u00f3nde',
+    'uff.resto.titolo': 'Y el resto de la familia',
+    'uff.a3.nome': 'Turnos',
+    'uff.a3.testo': '\u2014 qui\u00e9n est\u00e1 hoy, qui\u00e9n estar\u00e1 ma\u00f1ana, qui\u00e9n falta.',
+    'uff.a4.nome': 'Veh\u00edculos especiales',
+    'uff.a4.testo': '\u2014 d\u00f3nde est\u00e1n, en qu\u00e9 estado, qui\u00e9n los tiene a su cargo.',
+    'uff.a5.nome': 'Registro general',
+    'uff.a5.testo': '\u2014 lo que entra y lo que sale, anotado y f\u00e1cil de encontrar.',
+    'uff.a6.nome': 'Pantalla mural',
+    'uff.a6.testo': '\u2014 una sola pantalla, pensada para leerse de lejos.',
+    'uff.a7.nome': 'P\u00e1gina de inicio',
+    'uff.a7.testo': '\u2014 la p\u00e1gina de la que se parte: formularios, enlaces, y lo dem\u00e1s a mano.',
+    'uff.a8.nome': 'Taller de documentos',
+    'uff.a8.testo': '\u2014 las plantillas de los documentos, revisadas, actualizadas y en orden.',
+    'uff.a9.nome': 'Agenda, directorio, reservas',
+    'uff.a9.testo': '\u2014 las cosas peque\u00f1as que hacen perder tiempo.',
+    'uff.chiusa': 'Software interno, ni en venta ni distribuido. Las capturas usan datos inventados.'
   }
 };
 
