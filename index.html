@@ -618,44 +618,23 @@ body {
   .rimando svg { animation: none; opacity: .75; }
 }
 
-/* --- galleria: il mirino indica, poi l'immagine si avvicina --- */
+/* --- galleria: l'immagine resta luminosa e si avvicina al dettaglio --- */
 .quadro.mirino { position: relative; overflow: hidden; cursor: zoom-out; aspect-ratio: 16 / 9; }
 .quadro.mirino img {
   display: block; width: 100%; height: 100%; object-fit: cover;
   transform-origin: 50% 50%;
   transform: scale(1) translate(0, 0);
-  filter: saturate(.74) brightness(.64);
-  transition: transform 1500ms cubic-bezier(.3, .7, .3, 1) 1150ms,
-              filter 1100ms ease 1150ms;
+  transition: transform 2100ms cubic-bezier(.32, .64, .22, 1) 260ms;
 }
 .quadro.mirino.visto img {
   transform: scale(var(--z, 1.6)) translate(var(--sx, 0), var(--sy, 0));
-  filter: saturate(1) brightness(1);
 }
 .quadro.mirino:hover img,
 .quadro.mirino:focus-within img {
   transform: scale(1) translate(0, 0);
-  filter: saturate(.95) brightness(.95);
-  transition-duration: 760ms; transition-delay: 0ms;
+  transition-duration: 820ms; transition-delay: 0ms;
 }
-.quadro.mirino .fuoco {
-  position: absolute; pointer-events: none; opacity: 0; z-index: 2;
-  left: calc(var(--fx) * 100%); top: calc(var(--fy) * 100%);
-  width: calc(var(--fw) * 100%); height: calc(var(--fh) * 100%);
-  transition: opacity 420ms ease;
-}
-.quadro.mirino.visto .fuoco { opacity: 1; transition-delay: 180ms; }
-.quadro.mirino.sfuma .fuoco,
-.quadro.mirino:hover .fuoco { opacity: 0; transition-duration: 520ms; transition-delay: 0ms; }
-.quadro.mirino .fuoco i {
-  position: absolute; width: 20px; height: 20px;
-  border: 2px solid #ff8a3d;
-  filter: drop-shadow(0 0 7px rgba(255, 138, 61, .55));
-}
-.quadro.mirino .fuoco i:nth-child(1) { top: 0; left: 0; border-right: 0; border-bottom: 0; }
-.quadro.mirino .fuoco i:nth-child(2) { top: 0; right: 0; border-left: 0; border-bottom: 0; }
-.quadro.mirino .fuoco i:nth-child(3) { bottom: 0; left: 0; border-right: 0; border-top: 0; }
-.quadro.mirino .fuoco i:nth-child(4) { bottom: 0; right: 0; border-left: 0; border-top: 0; }
+.quadro.mirino .fuoco { display: none; }
 .quadro.mirino .etichetta-fuoco {
   position: absolute; left: 14px; bottom: 14px; z-index: 3;
   display: inline-flex; align-items: center; gap: 8px;
@@ -671,12 +650,11 @@ body {
   content: ''; flex: none; width: 9px; height: 9px;
   border: 1.6px solid #ff8a3d; border-radius: 2px;
 }
-.quadro.mirino.visto .etichetta-fuoco { opacity: 1; transform: none; transition-delay: 2500ms; }
+.quadro.mirino.visto .etichetta-fuoco { opacity: 1; transform: none; transition-delay: 2150ms; }
 .quadro.mirino:hover .etichetta-fuoco,
 .quadro.mirino:focus-within .etichetta-fuoco { opacity: 0; transition-delay: 0ms; }
 @media (prefers-reduced-motion: reduce) {
-  .quadro.mirino img { transform: none; filter: none; transition: none; }
-  .quadro.mirino .fuoco { display: none; }
+  .quadro.mirino img { transform: none; transition: none; }
   .quadro.mirino .etichetta-fuoco { opacity: 1; transform: none; transition: none; }
 }
 </style>
@@ -1867,7 +1845,6 @@ function applica(lg) {
     if (q.dataset.partito) return;
     q.dataset.partito = '1';
     q.classList.add('visto');
-    setTimeout(function () { q.classList.add('sfuma'); }, 1150);
   };
   if (!('IntersectionObserver' in window)) { quadri.forEach(parti); return; }
   const oss = new IntersectionObserver(function (voci) {
