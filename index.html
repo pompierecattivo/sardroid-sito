@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SARDroid &mdash; strumenti per chi cerca e soccorre</title>
+<meta name="description" content="Strumenti liberi per le operazioni di ricerca e soccorso: dove sono le squadre, chi e' arrivato al campo base e con quali mezzi.">
+<meta name="color-scheme" content="dark">
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+
+:root {
+  --nero:      #0b0d10;
+  --carbone:   #14181d;
+  --grafite:   #1d222a;
+  --fumo:      #2a313b;
+  --nebbia:    #8d97a5;
+  --chiaro:    #e8ecf1;
+  --bianco:    #ffffff;
+
+  --ambra:     #ff9f1c;
+  --ambra-cupa:#c77700;
+  --verde:     #2ec4a6;
+  --azzurro:   #4a9eff;
+
+  --sp: clamp(22px, 5vw, 40px);
+  --max: 1180px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--nero);
+  color: var(--chiaro);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.riga { max-width: var(--max); margin: 0 auto; padding: 0 var(--sp); }
+
+/* ---------- testata ---------- */
+.testata {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(11, 13, 16, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--grafite);
+}
+.testata .riga {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 20px; height: 62px;
+}
+.marchio {
+  display: flex; align-items: center; gap: 10px;
+  font-weight: 700; font-size: 18px; letter-spacing: -0.02em;
+  color: var(--bianco); text-decoration: none;
+}
+.marchio .punto {
+  width: 9px; height: 9px; border-radius: 50%;
+  background: var(--ambra);
+  box-shadow: 0 0 0 4px rgba(255, 159, 28, 0.16);
+  flex: none;
+}
+.navigazione { display: flex; align-items: center; gap: 26px; }
+.navigazione a {
+  color: var(--nebbia); text-decoration: none;
+  font-size: 15px; transition: color .15s;
+}
+.navigazione a:hover { color: var(--bianco); }
+
+/* ---------- selettore lingua ---------- */
+.lingua { position: relative; }
+.lingua-tasto {
+  display: flex; align-items: center; gap: 7px;
+  background: var(--grafite); border: 1px solid var(--fumo);
+  color: var(--chiaro); border-radius: 8px;
+  padding: 6px 10px; font-size: 14px; font-weight: 600;
+  cursor: pointer; font-family: inherit;
+  transition: border-color .15s;
+}
+.lingua-tasto:hover { border-color: var(--nebbia); }
+.lingua-tasto svg { display: block; border-radius: 2px; }
+.lingua-elenco {
+  position: absolute; right: 0; top: calc(100% + 8px);
+  background: var(--carbone); border: 1px solid var(--fumo);
+  border-radius: 10px; padding: 5px; min-width: 150px;
+  box-shadow: 0 16px 40px rgba(0,0,0,.5);
+  display: none;
+}
+.lingua-elenco.aperto { display: block; }
+.lingua-elenco button {
+  display: flex; align-items: center; gap: 9px; width: 100%;
+  background: none; border: 0; color: var(--chiaro);
+  padding: 8px 10px; border-radius: 7px; cursor: pointer;
+  font-size: 14px; text-align: left; font-family: inherit;
+}
+.lingua-elenco button:hover { background: var(--grafite); }
+.lingua-elenco button[aria-current="true"] { color: var(--ambra); font-weight: 600; }
+
+/* ---------- apertura ---------- */
+.apertura {
+  position: relative; overflow: hidden;
+  padding: clamp(60px, 11vw, 112px) 0 clamp(50px, 8vw, 84px);
+}
+.apertura::before {
+  content: ""; position: absolute; inset: -40% 20% auto -10%;
+  height: 560px; pointer-events: none;
+  background: radial-gradient(ellipse at 30% 40%, rgba(255,159,28,.13), transparent 62%);
+}
+.apertura::after {
+  content: ""; position: absolute; inset: -20% -15% auto 40%;
+  height: 520px; pointer-events: none;
+  background: radial-gradient(ellipse at 60% 30%, rgba(74,158,255,.10), transparent 60%);
+}
+.apertura .riga { position: relative; z-index: 1; }
+
+.insegna {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(46,196,166,.11); border: 1px solid rgba(46,196,166,.3);
+  color: var(--verde); border-radius: 100px;
+  padding: 5px 13px; font-size: 13.5px; font-weight: 600;
+  margin-bottom: 26px;
+}
+.insegna .pallino {
+  width: 7px; height: 7px; border-radius: 50%; background: var(--verde);
+  animation: respiro 2.4s ease-in-out infinite;
+}
+@keyframes respiro { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+
+.apertura h1 {
+  font-size: clamp(36px, 6.4vw, 62px);
+  line-height: 1.07; letter-spacing: -0.035em;
+  margin: 0 0 22px; max-width: 16ch; font-weight: 800;
+  color: var(--bianco);
+}
+.apertura h1 em {
+  font-style: normal;
+  background: linear-gradient(100deg, var(--ambra), #ffcf6b);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+}
+.occhiello {
+  font-size: clamp(17px, 2.2vw, 20px); color: var(--nebbia);
+  max-width: 56ch; margin: 0 0 34px;
+}
+.scorciatoie { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.tasto {
+  display: inline-flex; align-items: center; gap: 9px;
+  padding: 12px 22px; border-radius: 10px;
+  font-size: 15.5px; font-weight: 600; text-decoration: none;
+  border: 1px solid transparent; transition: transform .14s, background .15s, border-color .15s;
+}
+.tasto:active { transform: translateY(1px); }
+.tasto-pieno { background: var(--ambra); color: #241500; }
+.tasto-pieno:hover { background: #ffb347; }
+.tasto-vuoto { background: transparent; color: var(--chiaro); border-color: var(--fumo); }
+.tasto-vuoto:hover { border-color: var(--nebbia); background: var(--carbone); }
+
+/* ---------- sezioni ---------- */
+.sezione { padding: clamp(50px, 8vw, 86px) 0; }
+.sezione + .sezione { border-top: 1px solid var(--grafite); }
+.intestazione { margin-bottom: 38px; max-width: 62ch; }
+.intestazione .etichetta {
+  font-size: 12.5px; font-weight: 700; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--ambra-cupa); margin: 0 0 10px;
+}
+.intestazione h2 {
+  font-size: clamp(26px, 3.6vw, 36px); line-height: 1.16;
+  letter-spacing: -0.028em; margin: 0 0 12px; color: var(--bianco);
+  font-weight: 700;
+}
+.intestazione p { color: var(--nebbia); margin: 0; font-size: 17px; }
+
+/* ---------- riquadri ---------- */
+.griglia {
+  display: grid; gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+}
+.scheda {
+  background: linear-gradient(170deg, var(--carbone), #101317);
+  border: 1px solid var(--grafite);
+  border-radius: 15px; padding: 26px;
+  display: flex; flex-direction: column;
+  transition: border-color .18s, transform .18s;
+}
+.scheda:hover { border-color: var(--fumo); transform: translateY(-2px); }
+.scheda-capo {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 14px; margin-bottom: 14px;
+}
+.scheda h3 {
+  font-size: 20px; margin: 0; letter-spacing: -0.015em;
+  color: var(--bianco); font-weight: 700;
+}
+.scheda .ruolo { color: var(--nebbia); font-size: 14px; margin: 3px 0 0; }
+.scheda .descrizione { color: var(--chiaro); margin: 0 0 18px; font-size: 15.5px; }
+.scheda .descrizione:last-of-type { margin-bottom: 20px; }
+.scheda .coda { margin-top: auto; display: flex; flex-wrap: wrap; gap: 9px; align-items: center; }
+
+.timbro {
+  font-size: 12px; font-weight: 700; letter-spacing: .04em;
+  padding: 4px 9px; border-radius: 6px; white-space: nowrap;
+  text-transform: uppercase;
+}
+.timbro-pc  { background: rgba(74,158,255,.14);  color: #8fc1ff; }
+.timbro-app { background: rgba(46,196,166,.14);  color: #6fdcc4; }
+
+.tasto-piccolo {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 9px 15px; border-radius: 8px;
+  font-size: 14px; font-weight: 600; text-decoration: none;
+  background: var(--grafite); color: var(--chiaro);
+  border: 1px solid var(--fumo);
+  transition: border-color .15s, background .15s;
+}
+.tasto-piccolo:hover { background: var(--fumo); border-color: var(--nebbia); }
+.tasto-piccolo.primario {
+  background: rgba(255,159,28,.13); border-color: rgba(255,159,28,.38); color: #ffc470;
+}
+.tasto-piccolo.primario:hover { background: rgba(255,159,28,.2); }
+.tasto-piccolo.spento {
+  opacity: .5; pointer-events: none;
+}
+.versione { font-size: 13px; color: var(--nebbia); margin-left: auto; }
+
+/* ---------- come funziona ---------- */
+.passi { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); counter-reset: p; }
+.passo {
+  background: var(--carbone); border: 1px solid var(--grafite);
+  border-radius: 13px; padding: 24px; position: relative;
+}
+.passo::before {
+  counter-increment: p; content: counter(p);
+  display: flex; align-items: center; justify-content: center;
+  width: 30px; height: 30px; border-radius: 8px;
+  background: rgba(255,159,28,.13); color: var(--ambra);
+  font-weight: 800; font-size: 15px; margin-bottom: 14px;
+}
+.passo h4 { margin: 0 0 7px; font-size: 16.5px; color: var(--bianco); font-weight: 650; }
+.passo p { margin: 0; color: var(--nebbia); font-size: 15px; }
+
+/* ---------- nota ---------- */
+.avviso {
+  background: rgba(255,159,28,.07);
+  border: 1px solid rgba(255,159,28,.22);
+  border-radius: 13px; padding: 22px 24px;
+  display: flex; gap: 15px; align-items: flex-start;
+}
+.avviso .segno { color: var(--ambra); font-size: 20px; line-height: 1.3; flex: none; }
+.avviso p { margin: 0; font-size: 15.5px; color: var(--chiaro); }
+.avviso p + p { margin-top: 9px; color: var(--nebbia); }
+
+/* ---------- chiusura ---------- */
+.chiusura { border-top: 1px solid var(--grafite); padding: 44px 0 56px; }
+.chiusura .riga {
+  display: flex; flex-wrap: wrap; gap: 26px;
+  justify-content: space-between; align-items: flex-start;
+}
+.chiusura .blocco h5 {
+  margin: 0 0 11px; font-size: 13px; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--nebbia); font-weight: 700;
+}
+.chiusura .blocco a {
+  display: block; color: var(--chiaro); text-decoration: none;
+  font-size: 15px; padding: 3px 0;
+}
+.chiusura .blocco a:hover { color: var(--ambra); }
+.chiusura .coda {
+  width: 100%; border-top: 1px solid var(--grafite);
+  margin-top: 14px; padding-top: 20px;
+  color: var(--nebbia); font-size: 14px;
+}
+
+@media (max-width: 720px) {
+  .navigazione .voce { display: none; }
+  .apertura h1 { max-width: none; }
+}
+
+</style>
+</head>
+<body>
+
+<header class="testata">
+  <div class="riga">
+    <a class="marchio" href="#"><span class="punto"></span>SARDroid<span style="color:var(--nebbia);font-weight:400">.it</span></a>
+    <nav class="navigazione">
+      <a class="voce" href="#programmi" data-i18n="nav.programmi">Programmi</a>
+      <a class="voce" href="#funziona" data-i18n="nav.funziona">Come funziona</a>
+      <div class="lingua">
+        <button class="lingua-tasto" id="linguaTasto" aria-haspopup="true" aria-expanded="false">
+          <span id="linguaBandiera"></span><span id="linguaSigla">IT</span>
+          <svg width="9" height="6" viewBox="0 0 9 6" fill="none"><path d="M1 1l3.5 3.5L8 1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </button>
+        <div class="lingua-elenco" id="linguaElenco" role="menu"></div>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<section class="apertura">
+  <div class="riga">
+    <span class="insegna"><span class="pallino"></span><span data-i18n="apertura.insegna">Gratuiti e in uso sul campo</span></span>
+    <h1 data-i18n-html="apertura.titolo">Sapere dov&egrave; ciascuno, <em>mentre serve saperlo</em>.</h1>
+    <p class="occhiello" data-i18n="apertura.occhiello">Strumenti per chi cerca e soccorre: dove sono le squadre in questo momento, chi &egrave; arrivato al campo base e con quali mezzi. Nati sul campo, usati sul campo.</p>
+    <div class="scorciatoie">
+      <a class="tasto tasto-pieno" href="#programmi" data-i18n="apertura.vedi">Vedi i programmi</a>
+      <a class="tasto tasto-vuoto" href="#funziona" data-i18n="apertura.come">Come funziona</a>
+    </div>
+  </div>
+</section>
+
+<section class="sezione" id="programmi">
+  <div class="riga">
+    <div class="intestazione">
+      <p class="etichetta" data-i18n="prog.etichetta">I programmi</p>
+      <h2 data-i18n="prog.titolo">Due sistemi, ciascuno col suo telefono</h2>
+      <p data-i18n="prog.occhiello">Il programma gira su un computer al campo base. L&rsquo;applicazione sul telefono ne &egrave; il prolungamento sul terreno. Funzionano anche separatamente.</p>
+    </div>
+
+    <div class="griglia">
+
+      <article class="scheda">
+        <div class="scheda-capo">
+          <div>
+            <h3>Sardroid Server</h3>
+            <p class="ruolo" data-i18n="sard.ruolo">Dove sono le squadre</p>
+          </div>
+          <span class="timbro timbro-pc" data-i18n="timbro.pc">Computer</span>
+        </div>
+        <p class="descrizione" data-i18n="sard.testo">Raccoglie le posizioni dei telefoni sul terreno e le mostra su mappa, in tempo reale. Registra i percorsi gi&agrave; battuti e riceve gli allarmi SOS. Funziona anche senza Internet, sulla rete locale.</p>
+        <div class="coda">
+          <a class="tasto-piccolo primario" href="https://github.com/pompierecattivo/sardroid_server-update/releases/latest" data-i18n="azione.scarica">Scarica</a>
+          <span class="versione">10.1.6</span>
+        </div>
+      </article>
+
+      <article class="scheda">
+        <div class="scheda-capo">
+          <div>
+            <h3>Sardroid</h3>
+            <p class="ruolo" data-i18n="sardapp.ruolo">L&rsquo;applicazione sul terreno</p>
+          </div>
+          <span class="timbro timbro-app">Android</span>
+        </div>
+        <p class="descrizione" data-i18n="sardapp.testo">Manda la posizione al campo base anche a schermo spento, registra la traccia del percorso e permette di chiedere aiuto. Con SOS automatico in caso di immobilit&agrave; prolungata.</p>
+        <div class="coda">
+          <a class="tasto-piccolo primario" href="https://play.google.com/store/apps/details?id=com.sardroid.app" data-i18n="azione.playstore">Play Store</a>
+        </div>
+      </article>
+
+      <article class="scheda">
+        <div class="scheda-capo">
+          <div>
+            <h3>SARGest Server</h3>
+            <p class="ruolo" data-i18n="sarg.ruolo">Chi c&rsquo;&egrave; al campo base</p>
+          </div>
+          <span class="timbro timbro-pc" data-i18n="timbro.pc">Computer</span>
+        </div>
+        <p class="descrizione" data-i18n="sarg.testo">Tiene il conto di chi &egrave; arrivato, con quali mezzi e in quale squadra. Compone le squadre, le schiera sulla mappa e registra ogni passaggio. Le persone si registrano da s&eacute;, inquadrando un codice.</p>
+        <div class="coda">
+          <a class="tasto-piccolo primario" href="https://github.com/pompierecattivo/sargest_server-update/releases/latest" data-i18n="azione.scarica">Scarica</a>
+          <span class="versione">3.2.8</span>
+        </div>
+      </article>
+
+      <article class="scheda">
+        <div class="scheda-capo">
+          <div>
+            <h3>SARGest Scanner</h3>
+            <p class="ruolo" data-i18n="scan.ruolo">Il varco d&rsquo;ingresso</p>
+          </div>
+          <span class="timbro timbro-app">Android</span>
+        </div>
+        <p class="descrizione" data-i18n="scan.testo">Accredita le persone che arrivano leggendo il loro codice, e lo dice subito al computer. Pi&ugrave; telefoni possono lavorare insieme su varchi diversi. Accoppia anche le risorse a chi le gestisce.</p>
+        <div class="coda">
+          <a class="tasto-piccolo primario" href="https://play.google.com/store/apps/details?id=com.sargest.scanner" data-i18n="azione.playstore">Play Store</a>
+          <span class="versione" data-i18n="scan.attesa">in approvazione</span>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="sezione" id="funziona">
+  <div class="riga">
+    <div class="intestazione">
+      <p class="etichetta" data-i18n="funz.etichetta">Come funziona</p>
+      <h2 data-i18n="funz.titolo">Quattro passi, nessuna configurazione da esperti</h2>
+      <p data-i18n="funz.occhiello">Non servono server in rete, abbonamenti o account. Il computer al campo base &egrave; il centro di tutto.</p>
+    </div>
+
+    <div class="passi">
+      <div class="passo">
+        <h4 data-i18n="passo1.titolo">Si avvia il programma</h4>
+        <p data-i18n="passo1.testo">Su un computer qualsiasi al campo base. Si apre da solo nel browser, senza installare nient&rsquo;altro.</p>
+      </div>
+      <div class="passo">
+        <h4 data-i18n="passo2.titolo">I telefoni si collegano</h4>
+        <p data-i18n="passo2.testo">Inquadrando un codice mostrato dal programma. Nessun indirizzo da digitare, nessuna password da ricordare.</p>
+      </div>
+      <div class="passo">
+        <h4 data-i18n="passo3.titolo">Le persone si registrano</h4>
+        <p data-i18n="passo3.testo">Dal proprio telefono, inquadrando un codice. Non serve installare nulla: basta il browser.</p>
+      </div>
+      <div class="passo">
+        <h4 data-i18n="passo4.titolo">Si vede tutto sulla mappa</h4>
+        <p data-i18n="passo4.testo">Chi c&rsquo;&egrave;, dove sono le squadre, cosa hanno gi&agrave; battuto. Aggiornato mentre succede.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sezione">
+  <div class="riga">
+    <div class="avviso">
+      <span class="segno">&#9888;</span>
+      <div>
+        <p data-i18n-html="avviso.forte"><strong>Questi strumenti aiutano, non sostituiscono.</strong></p>
+        <p data-i18n="avviso.testo">Sono forniti cos&igrave; come sono, senza garanzia di funzionamento continuativo. Le funzioni di sicurezza, come l&rsquo;SOS automatico, potrebbero non attivarsi in tutte le condizioni. Non fare mai affidamento esclusivo su di essi per la sicurezza delle persone: prevedi sempre procedure alternative.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="chiusura">
+  <div class="riga">
+    <div class="blocco">
+      <h5 data-i18n="pie.programmi">Programmi</h5>
+      <a href="https://github.com/pompierecattivo/sardroid_server-update/releases/latest">Sardroid Server</a>
+      <a href="https://play.google.com/store/apps/details?id=com.sardroid.app">Sardroid (Android)</a>
+      <a href="https://github.com/pompierecattivo/sargest_server-update/releases/latest">SARGest Server</a>
+      <a href="https://play.google.com/store/apps/details?id=com.sargest.scanner">SARGest Scanner</a>
+    </div>
+    <div class="blocco">
+      <h5 data-i18n="pie.documenti">Documenti</h5>
+      <a href="./privacy-sardroid.html" data-i18n="pie.privacy_sard">Privacy policy &mdash; Sardroid</a>
+      <a href="./privacy-sargest-scanner.html" data-i18n="pie.privacy_scan">Privacy policy &mdash; SARGest Scanner</a>
+    </div>
+    <div class="blocco">
+      <h5 data-i18n="pie.contatti">Contatti</h5>
+      <a href="mailto:sardroid.dev@gmail.com">sardroid.dev@gmail.com</a>
+      <a href="https://github.com/pompierecattivo">GitHub</a>
+    </div>
+    <div class="coda">
+      <span data-i18n="pie.chiusa">SARDroid &mdash; strumenti liberi per chi cerca e soccorre.</span>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+const VOCI = {
+  it: {
+    'nav.programmi': 'Programmi',
+    'nav.funziona': 'Come funziona',
+    'apertura.insegna': 'Gratuiti e in uso sul campo',
+    'apertura.titolo': 'Sapere dov\u2019\u00e8 ciascuno, <em>mentre serve saperlo</em>.',
+    'apertura.occhiello': 'Strumenti per chi cerca e soccorre: dove sono le squadre in questo momento, chi \u00e8 arrivato al campo base e con quali mezzi. Nati sul campo, usati sul campo.',
+    'apertura.vedi': 'Vedi i programmi',
+    'apertura.come': 'Come funziona',
+    'prog.etichetta': 'I programmi',
+    'prog.titolo': 'Due sistemi, ciascuno col suo telefono',
+    'prog.occhiello': 'Il programma gira su un computer al campo base. L\u2019applicazione sul telefono ne \u00e8 il prolungamento sul terreno. Funzionano anche separatamente.',
+    'timbro.pc': 'Computer',
+    'sard.ruolo': 'Dove sono le squadre',
+    'sard.testo': 'Raccoglie le posizioni dei telefoni sul terreno e le mostra su mappa, in tempo reale. Registra i percorsi gi\u00e0 battuti e riceve gli allarmi SOS. Funziona anche senza Internet, sulla rete locale.',
+    'sardapp.ruolo': 'L\u2019applicazione sul terreno',
+    'sardapp.testo': 'Manda la posizione al campo base anche a schermo spento, registra la traccia del percorso e permette di chiedere aiuto. Con SOS automatico in caso di immobilit\u00e0 prolungata.',
+    'sarg.ruolo': 'Chi c\u2019\u00e8 al campo base',
+    'sarg.testo': 'Tiene il conto di chi \u00e8 arrivato, con quali mezzi e in quale squadra. Compone le squadre, le schiera sulla mappa e registra ogni passaggio. Le persone si registrano da s\u00e9, inquadrando un codice.',
+    'scan.ruolo': 'Il varco d\u2019ingresso',
+    'scan.testo': 'Accredita le persone che arrivano leggendo il loro codice, e lo dice subito al computer. Pi\u00f9 telefoni possono lavorare insieme su varchi diversi. Accoppia anche le risorse a chi le gestisce.',
+    'scan.attesa': 'in approvazione',
+    'azione.scarica': 'Scarica',
+    'azione.playstore': 'Play Store',
+    'funz.etichetta': 'Come funziona',
+    'funz.titolo': 'Quattro passi, nessuna configurazione da esperti',
+    'funz.occhiello': 'Non servono server in rete, abbonamenti o account. Il computer al campo base \u00e8 il centro di tutto.',
+    'passo1.titolo': 'Si avvia il programma',
+    'passo1.testo': 'Su un computer qualsiasi al campo base. Si apre da solo nel browser, senza installare nient\u2019altro.',
+    'passo2.titolo': 'I telefoni si collegano',
+    'passo2.testo': 'Inquadrando un codice mostrato dal programma. Nessun indirizzo da digitare, nessuna password da ricordare.',
+    'passo3.titolo': 'Le persone si registrano',
+    'passo3.testo': 'Dal proprio telefono, inquadrando un codice. Non serve installare nulla: basta il browser.',
+    'passo4.titolo': 'Si vede tutto sulla mappa',
+    'passo4.testo': 'Chi c\u2019\u00e8, dove sono le squadre, cosa hanno gi\u00e0 battuto. Aggiornato mentre succede.',
+    'avviso.forte': '<strong>Questi strumenti aiutano, non sostituiscono.</strong>',
+    'avviso.testo': 'Sono forniti cos\u00ec come sono, senza garanzia di funzionamento continuativo. Le funzioni di sicurezza, come l\u2019SOS automatico, potrebbero non attivarsi in tutte le condizioni. Non fare mai affidamento esclusivo su di essi per la sicurezza delle persone: prevedi sempre procedure alternative.',
+    'pie.programmi': 'Programmi',
+    'pie.documenti': 'Documenti',
+    'pie.privacy_sard': 'Privacy policy \u2014 Sardroid',
+    'pie.privacy_scan': 'Privacy policy \u2014 SARGest Scanner',
+    'pie.contatti': 'Contatti',
+    'pie.chiusa': 'SARDroid \u2014 strumenti liberi per chi cerca e soccorre.'
+  },
+  en: {
+    'nav.programmi': 'Programs',
+    'nav.funziona': 'How it works',
+    'apertura.insegna': 'Free, and in use in the field',
+    'apertura.titolo': 'Know where everyone is, <em>while it matters</em>.',
+    'apertura.occhiello': 'Tools for search and rescue: where the teams are right now, who has reached base camp and with what. Built in the field, used in the field.',
+    'apertura.vedi': 'See the programs',
+    'apertura.come': 'How it works',
+    'prog.etichetta': 'The programs',
+    'prog.titolo': 'Two systems, each with its own phone app',
+    'prog.occhiello': 'The program runs on a computer at base camp. The phone app is its reach into the field. Each also works on its own.',
+    'timbro.pc': 'Computer',
+    'sard.ruolo': 'Where the teams are',
+    'sard.testo': 'Collects the positions of phones in the field and shows them on a map, in real time. Records the ground already covered and receives SOS alerts. Works without Internet, on the local network.',
+    'sardapp.ruolo': 'The app in the field',
+    'sardapp.testo': 'Sends your position to base camp even with the screen off, records your track and lets you call for help. With automatic SOS if you stop moving for too long.',
+    'sarg.ruolo': 'Who is at base camp',
+    'sarg.testo': 'Keeps track of who has arrived, with what equipment and in which team. Builds the teams, deploys them on the map and logs every change. People register themselves by scanning a code.',
+    'scan.ruolo': 'The entry point',
+    'scan.testo': 'Checks people in by reading their code, and tells the computer at once. Several phones can work together on different entry points. It also pairs resources with whoever is responsible for them.',
+    'scan.attesa': 'awaiting approval',
+    'azione.scarica': 'Download',
+    'azione.playstore': 'Play Store',
+    'funz.etichetta': 'How it works',
+    'funz.titolo': 'Four steps, no expert setup',
+    'funz.occhiello': 'No servers on the Internet, no subscriptions, no accounts. The computer at base camp is the centre of everything.',
+    'passo1.titolo': 'Start the program',
+    'passo1.testo': 'On any computer at base camp. It opens by itself in the browser, with nothing else to install.',
+    'passo2.titolo': 'Phones connect',
+    'passo2.testo': 'By scanning a code the program shows. No address to type, no password to remember.',
+    'passo3.titolo': 'People register themselves',
+    'passo3.testo': 'From their own phone, by scanning a code. Nothing to install: the browser is enough.',
+    'passo4.titolo': 'Everything is on the map',
+    'passo4.testo': 'Who is there, where the teams are, what they have already covered. Updated as it happens.',
+    'avviso.forte': '<strong>These tools help. They do not replace judgement.</strong>',
+    'avviso.testo': 'They are provided as is, with no guarantee of continuous operation. Safety features, such as automatic SOS, may fail to trigger in some conditions. Never rely on them alone for anyone\u2019s safety: always keep alternative procedures in place.',
+    'pie.programmi': 'Programs',
+    'pie.documenti': 'Documents',
+    'pie.privacy_sard': 'Privacy policy \u2014 Sardroid',
+    'pie.privacy_scan': 'Privacy policy \u2014 SARGest Scanner',
+    'pie.contatti': 'Contact',
+    'pie.chiusa': 'SARDroid \u2014 free tools for search and rescue.'
+  },
+  es: {
+    'nav.programmi': 'Programas',
+    'nav.funziona': 'C\u00f3mo funciona',
+    'apertura.insegna': 'Gratuitos y en uso sobre el terreno',
+    'apertura.titolo': 'Saber d\u00f3nde est\u00e1 cada uno, <em>cuando hace falta saberlo</em>.',
+    'apertura.occhiello': 'Herramientas para quien busca y rescata: d\u00f3nde est\u00e1n los equipos ahora mismo, qui\u00e9n ha llegado al campo base y con qu\u00e9 medios. Nacidas sobre el terreno, usadas sobre el terreno.',
+    'apertura.vedi': 'Ver los programas',
+    'apertura.come': 'C\u00f3mo funciona',
+    'prog.etichetta': 'Los programas',
+    'prog.titolo': 'Dos sistemas, cada uno con su aplicaci\u00f3n',
+    'prog.occhiello': 'El programa funciona en un ordenador en el campo base. La aplicaci\u00f3n del m\u00f3vil es su prolongaci\u00f3n sobre el terreno. Tambi\u00e9n funcionan por separado.',
+    'timbro.pc': 'Ordenador',
+    'sard.ruolo': 'D\u00f3nde est\u00e1n los equipos',
+    'sard.testo': 'Recoge las posiciones de los m\u00f3viles sobre el terreno y las muestra en el mapa, en tiempo real. Registra los recorridos ya batidos y recibe las alarmas SOS. Funciona sin Internet, en la red local.',
+    'sardapp.ruolo': 'La aplicaci\u00f3n sobre el terreno',
+    'sardapp.testo': 'Env\u00eda tu posici\u00f3n al campo base incluso con la pantalla apagada, registra la traza del recorrido y permite pedir ayuda. Con SOS autom\u00e1tico en caso de inmovilidad prolongada.',
+    'sarg.ruolo': 'Qui\u00e9n est\u00e1 en el campo base',
+    'sarg.testo': 'Lleva la cuenta de qui\u00e9n ha llegado, con qu\u00e9 medios y en qu\u00e9 equipo. Compone los equipos, los despliega en el mapa y registra cada cambio. Las personas se registran solas, enfocando un c\u00f3digo.',
+    'scan.ruolo': 'El punto de acceso',
+    'scan.testo': 'Acredita a las personas que llegan leyendo su c\u00f3digo, y se lo dice al ordenador al instante. Varios m\u00f3viles pueden trabajar juntos en accesos distintos. Tambi\u00e9n empareja los recursos con quien los gestiona.',
+    'scan.attesa': 'pendiente de aprobaci\u00f3n',
+    'azione.scarica': 'Descargar',
+    'azione.playstore': 'Play Store',
+    'funz.etichetta': 'C\u00f3mo funciona',
+    'funz.titolo': 'Cuatro pasos, sin configuraci\u00f3n de expertos',
+    'funz.occhiello': 'No hacen falta servidores en Internet, suscripciones ni cuentas. El ordenador del campo base es el centro de todo.',
+    'passo1.titolo': 'Se inicia el programa',
+    'passo1.testo': 'En cualquier ordenador del campo base. Se abre solo en el navegador, sin instalar nada m\u00e1s.',
+    'passo2.titolo': 'Los m\u00f3viles se conectan',
+    'passo2.testo': 'Enfocando un c\u00f3digo que muestra el programa. Ninguna direcci\u00f3n que escribir, ninguna contrase\u00f1a que recordar.',
+    'passo3.titolo': 'Las personas se registran',
+    'passo3.testo': 'Desde su propio m\u00f3vil, enfocando un c\u00f3digo. No hay que instalar nada: basta el navegador.',
+    'passo4.titolo': 'Todo se ve en el mapa',
+    'passo4.testo': 'Qui\u00e9n est\u00e1, d\u00f3nde est\u00e1n los equipos, qu\u00e9 han batido ya. Actualizado mientras sucede.',
+    'avviso.forte': '<strong>Estas herramientas ayudan, no sustituyen.</strong>',
+    'avviso.testo': 'Se ofrecen tal cual, sin garant\u00eda de funcionamiento continuado. Las funciones de seguridad, como el SOS autom\u00e1tico, podr\u00edan no activarse en todas las condiciones. No conf\u00ees nunca solo en ellas para la seguridad de las personas: prev\u00e9 siempre procedimientos alternativos.',
+    'pie.programmi': 'Programas',
+    'pie.documenti': 'Documentos',
+    'pie.privacy_sard': 'Pol\u00edtica de privacidad \u2014 Sardroid',
+    'pie.privacy_scan': 'Pol\u00edtica de privacidad \u2014 SARGest Scanner',
+    'pie.contatti': 'Contacto',
+    'pie.chiusa': 'SARDroid \u2014 herramientas libres para quien busca y rescata.'
+  }
+};
+
+
+const BANDIERE = {
+  it: '<svg width="18" height="13" viewBox="0 0 18 13"><rect width="6" height="13" fill="#009246"/><rect x="6" width="6" height="13" fill="#fff"/><rect x="12" width="6" height="13" fill="#ce2b37"/></svg>',
+  en: '<svg width="18" height="13" viewBox="0 0 60 44"><rect width="60" height="44" fill="#012169"/><path d="M0 0l60 44M60 0L0 44" stroke="#fff" stroke-width="9"/><path d="M0 0l60 44M60 0L0 44" stroke="#c8102e" stroke-width="5"/><path d="M30 0v44M0 22h60" stroke="#fff" stroke-width="15"/><path d="M30 0v44M0 22h60" stroke="#c8102e" stroke-width="9"/></svg>',
+  es: '<svg width="18" height="13" viewBox="0 0 18 13"><rect width="18" height="13" fill="#c60b1e"/><rect y="3.25" width="18" height="6.5" fill="#ffc400"/></svg>'
+};
+const NOMI = { it: 'Italiano', en: 'English', es: 'Espanol' };
+const SIGLE = { it: 'IT', en: 'EN', es: 'ES' };
+
+let lingua = 'it';
+
+function applica(lg) {
+  const v = VOCI[lg];
+  if (!v) return;
+  lingua = lg;
+  document.documentElement.lang = lg;
+
+  document.querySelectorAll('[data-i18n]').forEach(function (n) {
+    const t = v[n.getAttribute('data-i18n')];
+    if (t !== undefined) n.textContent = t;
+  });
+  document.querySelectorAll('[data-i18n-html]').forEach(function (n) {
+    const t = v[n.getAttribute('data-i18n-html')];
+    if (t !== undefined) n.innerHTML = t;
+  });
+
+  document.getElementById('linguaBandiera').innerHTML = BANDIERE[lg];
+  document.getElementById('linguaSigla').textContent = SIGLE[lg];
+  document.querySelectorAll('#linguaElenco button').forEach(function (b) {
+    b.setAttribute('aria-current', b.dataset.lg === lg ? 'true' : 'false');
+  });
+
+  try { localStorage.setItem('sardroid_lingua', lg); } catch (e) {}
+}
+
+(function avvia() {
+  const elenco = document.getElementById('linguaElenco');
+  elenco.innerHTML = ['it', 'en', 'es'].map(function (lg) {
+    return '<button type="button" role="menuitem" data-lg="' + lg + '">' +
+           BANDIERE[lg] + '<span>' + NOMI[lg] + '</span></button>';
+  }).join('');
+
+  const tasto = document.getElementById('linguaTasto');
+  tasto.addEventListener('click', function (e) {
+    e.stopPropagation();
+    const ap = elenco.classList.toggle('aperto');
+    tasto.setAttribute('aria-expanded', ap ? 'true' : 'false');
+  });
+  elenco.addEventListener('click', function (e) {
+    const b = e.target.closest('button');
+    if (!b) return;
+    applica(b.dataset.lg);
+    elenco.classList.remove('aperto');
+    tasto.setAttribute('aria-expanded', 'false');
+  });
+  document.addEventListener('click', function () {
+    elenco.classList.remove('aperto');
+    tasto.setAttribute('aria-expanded', 'false');
+  });
+
+  let scelta = null;
+  try { scelta = localStorage.getItem('sardroid_lingua'); } catch (e) {}
+  if (!scelta) {
+    const n = (navigator.language || 'it').slice(0, 2).toLowerCase();
+    scelta = VOCI[n] ? n : 'it';
+  }
+  applica(scelta);
+})();
+
+</script>
+
+</body>
+</html>
