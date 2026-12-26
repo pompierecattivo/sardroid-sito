@@ -497,7 +497,7 @@ body {
 <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mappa con le squadre schierate">
   <defs>
     <radialGradient id="gRaggio">
-      <stop offset="0%" stop-color="#2ec4a6" stop-opacity=".30"/>
+      <stop offset="0%" stop-color="#2ec4a6" stop-opacity=".55"/>
       <stop offset="100%" stop-color="#2ec4a6" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="gCielo" x1="0" y1="0" x2="0" y2="1">
@@ -509,13 +509,13 @@ body {
   <rect width="400" height="300" fill="url(#gCielo)"/>
 
   <!-- reticolo -->
-  <g stroke="#1d222a" stroke-width="1">
+  <g stroke="#262d37" stroke-width="1">
     <path d="M0 50h400M0 100h400M0 150h400M0 200h400M0 250h400"/>
     <path d="M50 0v300M100 0v300M150 0v300M200 0v300M250 0v300M300 0v300M350 0v300"/>
   </g>
 
   <!-- curve di livello -->
-  <g fill="none" stroke="#252c36" stroke-width="1.4">
+  <g fill="none" stroke="#39434f" stroke-width="1.6">
     <path d="M40 232c36-30 76-18 104-44s22-62 66-74 84 16 118 2"/>
     <path d="M28 258c44-34 88-20 120-48s26-58 76-70 86 14 128-2"/>
     <path d="M58 204c30-24 64-14 88-36s20-52 58-62 72 12 102 0"/>
@@ -523,7 +523,7 @@ body {
 
   <!-- corso d'acqua -->
   <path d="M0 176c44 6 70-16 108-12s56 36 104 30 70-30 112-22 54 14 76 10"
-        fill="none" stroke="#1f3a52" stroke-width="3.4" stroke-linecap="round"/>
+        fill="none" stroke="#2a5173" stroke-width="3.8" stroke-linecap="round"/>
 
   <!-- il raggio che spazza -->
   <g class="raggio">
@@ -533,7 +533,7 @@ body {
   <!-- traccia gia' battuta -->
   <path class="percorso-animato"
         d="M92 238c22-26 48-16 66-38s14-50 46-58 60 10 84-6"
-        fill="none" stroke="#ff9f1c" stroke-width="2.4"
+        fill="none" stroke="#ff9f1c" stroke-width="3"
         stroke-linecap="round" stroke-dasharray="640"/>
 
   <!-- campo base -->
@@ -545,17 +545,17 @@ body {
   <!-- squadre: onda + punto -->
   <g fill="#2ec4a6">
     <circle class="onda" cx="96" cy="86"  r="4" style="animation-delay:0s"/>
-    <circle cx="96" cy="86" r="4.6"/>
+    <circle cx="96" cy="86" r="5.4"/>
     <circle class="onda" cx="300" cy="104" r="4" style="animation-delay:.8s"/>
-    <circle cx="300" cy="104" r="4.6"/>
+    <circle cx="300" cy="104" r="5.4"/>
     <circle class="onda" cx="268" cy="226" r="4" style="animation-delay:1.6s"/>
-    <circle cx="268" cy="226" r="4.6"/>
+    <circle cx="268" cy="226" r="5.4"/>
     <circle class="onda" cx="124" cy="198" r="4" style="animation-delay:2.4s"/>
-    <circle cx="124" cy="198" r="4.6"/>
+    <circle cx="124" cy="198" r="5.4"/>
   </g>
 
   <!-- etichette -->
-  <g font-family="system-ui, sans-serif" font-size="9" font-weight="600" fill="#8d97a5">
+  <g font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#b4bdc9">
     <text x="106" y="78">IB01</text>
     <text x="310" y="96">IB02</text>
     <text x="278" y="244">IB03</text>
