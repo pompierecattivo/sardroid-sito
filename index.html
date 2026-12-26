@@ -398,6 +398,68 @@ body {
   html { scroll-behavior: auto; }
 }
 
+
+/* ---------- galleria: schermate vere ---------- */
+.vetrina { display: grid; gap: clamp(44px, 7vw, 86px); }
+
+.lastra {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: clamp(26px, 4.5vw, 54px);
+  align-items: center;
+}
+.lastra.rovescia { grid-template-columns: 1fr 1.25fr; }
+.lastra.rovescia .testo { order: 2; }
+.lastra.rovescia .quadro { order: 1; }
+
+@media (max-width: 880px) {
+  .lastra, .lastra.rovescia { grid-template-columns: 1fr; }
+  .lastra.rovescia .testo, .lastra.rovescia .quadro { order: initial; }
+}
+
+.quadro {
+  border-radius: 13px;
+  overflow: hidden;
+  border: 1px solid var(--grafite);
+  background: #0a0d11;
+  box-shadow: 0 22px 60px rgba(0,0,0,.45);
+  line-height: 0;
+}
+.quadro img { display: block; width: 100%; height: auto; }
+
+/* il paio di telefoni */
+.quadro.telefoni {
+  display: flex; gap: 18px; justify-content: center;
+  background: transparent; border: 0; box-shadow: none;
+  line-height: normal;
+}
+.quadro.telefoni img {
+  width: auto; max-width: 47%; height: auto;
+  border-radius: 16px;
+  border: 1px solid var(--grafite);
+  box-shadow: 0 18px 46px rgba(0,0,0,.5);
+}
+
+.testo .occhio {
+  font-size: 12.5px; font-weight: 700; letter-spacing: .13em;
+  text-transform: uppercase; color: var(--ambra-cupa); margin: 0 0 9px;
+}
+.testo h3 {
+  font-size: clamp(21px, 2.9vw, 27px); line-height: 1.2;
+  letter-spacing: -0.022em; margin: 0 0 12px;
+  color: var(--bianco); font-weight: 700;
+}
+.testo p { color: var(--nebbia); margin: 0 0 12px; font-size: 16px; }
+.testo p:last-child { margin-bottom: 0; }
+.testo .segni {
+  display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px;
+}
+.segno-piccolo {
+  font-size: 12.5px; font-weight: 600;
+  background: var(--carbone); border: 1px solid var(--grafite);
+  color: var(--nebbia); border-radius: 100px; padding: 4px 11px;
+}
+
 </style>
 </head>
 <body>
@@ -407,6 +469,7 @@ body {
     <a class="marchio" href="#"><span class="punto"></span>SARDroid<span style="color:var(--nebbia);font-weight:400">.it</span></a>
     <nav class="navigazione">
       <a class="voce" href="#programmi" data-i18n="nav.programmi">Programmi</a>
+      <a class="voce" href="#vedere" data-i18n="nav.vedere">Schermate</a>
       <a class="voce" href="#funziona" data-i18n="nav.funziona">Come funziona</a>
       <div class="lingua">
         <button class="lingua-tasto" id="linguaTasto" aria-haspopup="true" aria-expanded="false">
@@ -745,6 +808,85 @@ body {
   </div>
 </section>
 
+<section class="sezione" id="vedere">
+  <div class="riga">
+    <div class="intestazione entra">
+      <p class="etichetta" data-i18n="vetr.etichetta">Com&rsquo;&egrave; davvero</p>
+      <h2 data-i18n="vetr.titolo">Le schermate, non i rendering</h2>
+      <p data-i18n="vetr.occhiello">Queste immagini vengono dai programmi in funzione, con una sessione di prova aperta. Nessun ritocco.</p>
+    </div>
+
+    <div class="vetrina">
+
+      <div class="lastra entra">
+        <div class="testo">
+          <p class="occhio">SARGest Server</p>
+          <h3 data-i18n="vetr1.titolo">Il terreno in tre dimensioni</h3>
+          <p data-i18n="vetr1.testo">Le squadre schierate sulla mappa satellitare, in prospettiva. Le zone disegnate &mdash; un fronte d&rsquo;incendio, un&rsquo;area sicura, una strada interrotta &mdash; restano sopra il terreno mentre ci si muove. Si passa fra vista piana e vista in rilievo con un tasto.</p>
+          <div class="segni">
+            <span class="segno-piccolo" data-i18n="vetr1.s1">Mappa satellitare</span>
+            <span class="segno-piccolo" data-i18n="vetr1.s2">Zone e perimetri</span>
+            <span class="segno-piccolo" data-i18n="vetr1.s3">Squadre schierate</span>
+          </div>
+        </div>
+        <div class="quadro">
+          <img src="img/sargest-3d.jpg" alt="Vista tridimensionale della mappa con le squadre schierate" loading="lazy" width="1280" height="696">
+        </div>
+      </div>
+
+      <div class="lastra rovescia entra">
+        <div class="testo">
+          <p class="occhio">SARGest Server</p>
+          <h3 data-i18n="vetr2.titolo">Chi c&rsquo;&egrave;, in quale squadra, con cosa</h3>
+          <p data-i18n="vetr2.testo">A sinistra chi &egrave; arrivato e non ha ancora un posto. A destra le squadre gi&agrave; composte, divise per settore, ciascuna con le persone e le risorse che le sono state assegnate. Si trascina una persona in una squadra e il passaggio resta registrato.</p>
+          <div class="segni">
+            <span class="segno-piccolo" data-i18n="vetr2.s1">113 persone</span>
+            <span class="segno-piccolo" data-i18n="vetr2.s2">31 squadre</span>
+            <span class="segno-piccolo" data-i18n="vetr2.s3">Gestori delle risorse</span>
+          </div>
+        </div>
+        <div class="quadro">
+          <img src="img/sargest-sessione.jpg" alt="Composizione delle squadre con le persone e le risorse" loading="lazy" width="1280" height="696">
+        </div>
+      </div>
+
+      <div class="lastra entra">
+        <div class="testo">
+          <p class="occhio">Sardroid Server</p>
+          <h3 data-i18n="vetr3.titolo">Dove sono, adesso</h3>
+          <p data-i18n="vetr3.testo">Ogni telefono sul terreno compare nell&rsquo;elenco con la sua posizione, la quota, la carica residua e da quanto non si fa sentire. Sulla mappa si vedono tutti insieme. Le tracce mostrano dove sono gi&agrave; passati.</p>
+          <div class="segni">
+            <span class="segno-piccolo" data-i18n="vetr3.s1">Posizione e quota</span>
+            <span class="segno-piccolo" data-i18n="vetr3.s2">Carica della batteria</span>
+            <span class="segno-piccolo" data-i18n="vetr3.s3">Tracce percorse</span>
+          </div>
+        </div>
+        <div class="quadro">
+          <img src="img/sardroid-server.jpg" alt="Elenco dei dispositivi sul terreno e mappa" loading="lazy" width="1280" height="744">
+        </div>
+      </div>
+
+      <div class="lastra rovescia entra">
+        <div class="testo">
+          <p class="occhio" data-i18n="vetr4.occhio">Le due applicazioni</p>
+          <h3 data-i18n="vetr4.titolo">In mano, sul terreno</h3>
+          <p data-i18n="vetr4.testo">Sardroid manda la posizione al campo base e tiene a portata di pollice l&rsquo;allarme SOS. SARGest Scanner accredita chi arriva leggendo il suo codice. Entrambe parlano italiano, inglese e spagnolo, e si collegano inquadrando un codice: nessun indirizzo da digitare.</p>
+          <div class="segni">
+            <span class="segno-piccolo" data-i18n="vetr4.s1">Tre lingue</span>
+            <span class="segno-piccolo" data-i18n="vetr4.s2">Collegamento con un codice</span>
+            <span class="segno-piccolo" data-i18n="vetr4.s3">Gratuite sul Play Store</span>
+          </div>
+        </div>
+        <div class="quadro telefoni">
+          <img src="img/app-sardroid.jpg" alt="L&rsquo;applicazione Sardroid collegata" loading="lazy" width="420" height="913">
+          <img src="img/app-scanner.jpg" alt="L&rsquo;applicazione SARGest Scanner" loading="lazy" width="420" height="913">
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
 <section class="sezione" id="funziona">
   <div class="riga">
     <div class="intestazione entra">
@@ -844,6 +986,7 @@ body {
 const VOCI = {
   it: {
     'nav.programmi': 'Programmi',
+    'nav.vedere': 'Schermate',
     'nav.funziona': 'Come funziona',
     'apertura.insegna': 'Gratuiti e in uso sul campo',
     'apertura.titolo': 'Sapere dov\u2019\u00e8 ciascuno, <em>mentre serve saperlo</em>.',
@@ -878,6 +1021,30 @@ const VOCI = {
     'passo4.testo': 'Chi c\u2019\u00e8, dove sono le squadre, cosa hanno gi\u00e0 battuto. Aggiornato mentre succede.',
     'avviso.forte': '<strong>Questi strumenti aiutano, non sostituiscono.</strong>',
     'avviso.testo': 'Sono forniti cos\u00ec come sono, senza garanzia di funzionamento continuativo. Le funzioni di sicurezza, come l\u2019SOS automatico, potrebbero non attivarsi in tutte le condizioni. Non fare mai affidamento esclusivo su di essi per la sicurezza delle persone: prevedi sempre procedure alternative.',
+    'vetr.etichetta': 'Com\u2019\u00e8 davvero',
+    'vetr.titolo': 'Le schermate, non i rendering',
+    'vetr.occhiello': 'Queste immagini vengono dai programmi in funzione, con una sessione di prova aperta. Nessun ritocco.',
+    'vetr1.titolo': 'Il terreno in tre dimensioni',
+    'vetr1.testo': 'Le squadre schierate sulla mappa satellitare, in prospettiva. Le zone disegnate \u2014 un fronte d\u2019incendio, un\u2019area sicura, una strada interrotta \u2014 restano sopra il terreno mentre ci si muove. Si passa fra vista piana e vista in rilievo con un tasto.',
+    'vetr1.s1': 'Mappa satellitare',
+    'vetr1.s2': 'Zone e perimetri',
+    'vetr1.s3': 'Squadre schierate',
+    'vetr2.titolo': 'Chi c\u2019\u00e8, in quale squadra, con cosa',
+    'vetr2.testo': 'A sinistra chi \u00e8 arrivato e non ha ancora un posto. A destra le squadre gi\u00e0 composte, divise per settore, ciascuna con le persone e le risorse che le sono state assegnate. Si trascina una persona in una squadra e il passaggio resta registrato.',
+    'vetr2.s1': '113 persone',
+    'vetr2.s2': '31 squadre',
+    'vetr2.s3': 'Gestori delle risorse',
+    'vetr3.titolo': 'Dove sono, adesso',
+    'vetr3.testo': 'Ogni telefono sul terreno compare nell\u2019elenco con la sua posizione, la quota, la carica residua e da quanto non si fa sentire. Sulla mappa si vedono tutti insieme. Le tracce mostrano dove sono gi\u00e0 passati.',
+    'vetr3.s1': 'Posizione e quota',
+    'vetr3.s2': 'Carica della batteria',
+    'vetr3.s3': 'Tracce percorse',
+    'vetr4.occhio': 'Le due applicazioni',
+    'vetr4.titolo': 'In mano, sul terreno',
+    'vetr4.testo': 'Sardroid manda la posizione al campo base e tiene a portata di pollice l\u2019allarme SOS. SARGest Scanner accredita chi arriva leggendo il suo codice. Entrambe parlano italiano, inglese e spagnolo, e si collegano inquadrando un codice: nessun indirizzo da digitare.',
+    'vetr4.s1': 'Tre lingue',
+    'vetr4.s2': 'Collegamento con un codice',
+    'vetr4.s3': 'Gratuite sul Play Store',
     'numeri.etichetta': 'A che punto siamo',
     'numeri.titolo': 'Software vivo, non un prototipo',
     'numeri.occhiello': 'Aggiornato di continuo, con le correzioni che arrivano da chi lo usa davvero.',
@@ -894,6 +1061,7 @@ const VOCI = {
   },
   en: {
     'nav.programmi': 'Programs',
+    'nav.vedere': 'Screenshots',
     'nav.funziona': 'How it works',
     'apertura.insegna': 'Free, and in use in the field',
     'apertura.titolo': 'Know where everyone is, <em>while it matters</em>.',
@@ -928,6 +1096,30 @@ const VOCI = {
     'passo4.testo': 'Who is there, where the teams are, what they have already covered. Updated as it happens.',
     'avviso.forte': '<strong>These tools help. They do not replace judgement.</strong>',
     'avviso.testo': 'They are provided as is, with no guarantee of continuous operation. Safety features, such as automatic SOS, may fail to trigger in some conditions. Never rely on them alone for anyone\u2019s safety: always keep alternative procedures in place.',
+    'vetr.etichetta': 'What it really looks like',
+    'vetr.titolo': 'Screenshots, not renderings',
+    'vetr.occhiello': 'These images come from the running programs, with a test session open. No retouching.',
+    'vetr1.titolo': 'The ground in three dimensions',
+    'vetr1.testo': 'Deployed teams on the satellite map, in perspective. Drawn zones \u2014 a fire front, a safe area, a closed road \u2014 stay on the ground as you move around. One button switches between flat and tilted views.',
+    'vetr1.s1': 'Satellite map',
+    'vetr1.s2': 'Zones and perimeters',
+    'vetr1.s3': 'Deployed teams',
+    'vetr2.titolo': 'Who is here, in which team, with what',
+    'vetr2.testo': 'On the left, those who have arrived and have no place yet. On the right, the teams already formed, split by sector, each with the people and resources assigned to it. Drag a person into a team and the change is logged.',
+    'vetr2.s1': '113 people',
+    'vetr2.s2': '31 teams',
+    'vetr2.s3': 'Resource keepers',
+    'vetr3.titolo': 'Where they are, right now',
+    'vetr3.testo': 'Every phone in the field appears in the list with its position, altitude, battery left and how long since it last reported. The map shows them all together. Tracks show where they have already been.',
+    'vetr3.s1': 'Position and altitude',
+    'vetr3.s2': 'Battery level',
+    'vetr3.s3': 'Recorded tracks',
+    'vetr4.occhio': 'The two apps',
+    'vetr4.titolo': 'In hand, in the field',
+    'vetr4.testo': 'Sardroid sends your position to base camp and keeps the SOS alarm within thumb\u2019s reach. SARGest Scanner checks people in by reading their code. Both speak Italian, English and Spanish, and connect by scanning a code: no address to type.',
+    'vetr4.s1': 'Three languages',
+    'vetr4.s2': 'Connect by scanning a code',
+    'vetr4.s3': 'Free on the Play Store',
     'numeri.etichetta': 'Where we are',
     'numeri.titolo': 'Living software, not a prototype',
     'numeri.occhiello': 'Updated continuously, with fixes that come from the people who actually use it.',
@@ -944,6 +1136,7 @@ const VOCI = {
   },
   es: {
     'nav.programmi': 'Programas',
+    'nav.vedere': 'Pantallas',
     'nav.funziona': 'C\u00f3mo funciona',
     'apertura.insegna': 'Gratuitos y en uso sobre el terreno',
     'apertura.titolo': 'Saber d\u00f3nde est\u00e1 cada uno, <em>cuando hace falta saberlo</em>.',
@@ -978,6 +1171,30 @@ const VOCI = {
     'passo4.testo': 'Qui\u00e9n est\u00e1, d\u00f3nde est\u00e1n los equipos, qu\u00e9 han batido ya. Actualizado mientras sucede.',
     'avviso.forte': '<strong>Estas herramientas ayudan, no sustituyen.</strong>',
     'avviso.testo': 'Se ofrecen tal cual, sin garant\u00eda de funcionamiento continuado. Las funciones de seguridad, como el SOS autom\u00e1tico, podr\u00edan no activarse en todas las condiciones. No conf\u00ees nunca solo en ellas para la seguridad de las personas: prev\u00e9 siempre procedimientos alternativos.',
+    'vetr.etichetta': 'C\u00f3mo es de verdad',
+    'vetr.titolo': 'Las pantallas, no los render',
+    'vetr.occhiello': 'Estas im\u00e1genes vienen de los programas en funcionamiento, con una sesi\u00f3n de prueba abierta. Sin retoques.',
+    'vetr1.titolo': 'El terreno en tres dimensiones',
+    'vetr1.testo': 'Los equipos desplegados sobre el mapa por sat\u00e9lite, en perspectiva. Las zonas dibujadas \u2014 un frente de incendio, un \u00e1rea segura, una carretera cortada \u2014 permanecen sobre el terreno mientras te mueves. Un bot\u00f3n cambia entre vista plana y vista inclinada.',
+    'vetr1.s1': 'Mapa por sat\u00e9lite',
+    'vetr1.s2': 'Zonas y per\u00edmetros',
+    'vetr1.s3': 'Equipos desplegados',
+    'vetr2.titolo': 'Qui\u00e9n est\u00e1, en qu\u00e9 equipo, con qu\u00e9',
+    'vetr2.testo': 'A la izquierda, quien ha llegado y todav\u00eda no tiene sitio. A la derecha, los equipos ya formados, divididos por sector, cada uno con las personas y los recursos que le han sido asignados. Se arrastra una persona a un equipo y el cambio queda registrado.',
+    'vetr2.s1': '113 personas',
+    'vetr2.s2': '31 equipos',
+    'vetr2.s3': 'Gestores de los recursos',
+    'vetr3.titolo': 'D\u00f3nde est\u00e1n, ahora',
+    'vetr3.testo': 'Cada m\u00f3vil sobre el terreno aparece en la lista con su posici\u00f3n, la altitud, la bater\u00eda restante y cu\u00e1nto hace que no da se\u00f1ales. En el mapa se ven todos juntos. Las trazas muestran por d\u00f3nde han pasado ya.',
+    'vetr3.s1': 'Posici\u00f3n y altitud',
+    'vetr3.s2': 'Nivel de bater\u00eda',
+    'vetr3.s3': 'Trazas recorridas',
+    'vetr4.occhio': 'Las dos aplicaciones',
+    'vetr4.titolo': 'En la mano, sobre el terreno',
+    'vetr4.testo': 'Sardroid env\u00eda la posici\u00f3n al campo base y mantiene la alarma SOS al alcance del pulgar. SARGest Scanner acredita a quien llega leyendo su c\u00f3digo. Ambas hablan italiano, ingl\u00e9s y espa\u00f1ol, y se conectan enfocando un c\u00f3digo: ninguna direcci\u00f3n que escribir.',
+    'vetr4.s1': 'Tres idiomas',
+    'vetr4.s2': 'Conexi\u00f3n con un c\u00f3digo',
+    'vetr4.s3': 'Gratuitas en Play Store',
     'numeri.etichetta': 'En qu\u00e9 punto estamos',
     'numeri.titolo': 'Software vivo, no un prototipo',
     'numeri.occhiello': 'Actualizado continuamente, con las correcciones que llegan de quien lo usa de verdad.',
