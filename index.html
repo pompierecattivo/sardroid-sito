@@ -619,23 +619,23 @@ body {
 }
 
 /* --- galleria: l'immagine resta luminosa e si avvicina al dettaglio --- */
-.quadro.mirino { position: relative; overflow: hidden; cursor: zoom-out; aspect-ratio: 16 / 9; }
-.quadro.mirino img {
+.quadro.scruta { position: relative; overflow: hidden; cursor: zoom-out; aspect-ratio: 16 / 9; }
+.quadro.scruta img {
   display: block; width: 100%; height: 100%; object-fit: cover;
   transform-origin: 50% 50%;
   transform: scale(1) translate(0, 0);
   transition: transform 2100ms cubic-bezier(.32, .64, .22, 1) 260ms;
 }
-.quadro.mirino.visto img {
+.quadro.scruta.visto img {
   transform: scale(var(--z, 1.6)) translate(var(--sx, 0), var(--sy, 0));
 }
-.quadro.mirino:hover img,
-.quadro.mirino:focus-within img {
+.quadro.scruta:hover img,
+.quadro.scruta:focus-within img {
   transform: scale(1) translate(0, 0);
   transition-duration: 820ms; transition-delay: 0ms;
 }
-.quadro.mirino .fuoco { display: none; }
-.quadro.mirino .etichetta-fuoco {
+.quadro.scruta .fuoco { display: none; }
+.quadro.scruta .etichetta-fuoco {
   position: absolute; left: 14px; bottom: 14px; z-index: 3;
   display: inline-flex; align-items: center; gap: 8px;
   padding: 7px 13px; border-radius: 999px;
@@ -646,16 +646,16 @@ body {
   backdrop-filter: blur(7px);
   transition: opacity 480ms ease, transform 480ms ease;
 }
-.quadro.mirino .etichetta-fuoco::before {
+.quadro.scruta .etichetta-fuoco::before {
   content: ''; flex: none; width: 9px; height: 9px;
   border: 1.6px solid #ff8a3d; border-radius: 2px;
 }
-.quadro.mirino.visto .etichetta-fuoco { opacity: 1; transform: none; transition-delay: 2150ms; }
-.quadro.mirino:hover .etichetta-fuoco,
-.quadro.mirino:focus-within .etichetta-fuoco { opacity: 0; transition-delay: 0ms; }
+.quadro.scruta.visto .etichetta-fuoco { opacity: 1; transform: none; transition-delay: 2150ms; }
+.quadro.scruta:hover .etichetta-fuoco,
+.quadro.scruta:focus-within .etichetta-fuoco { opacity: 0; transition-delay: 0ms; }
 @media (prefers-reduced-motion: reduce) {
-  .quadro.mirino img { transform: none; transition: none; }
-  .quadro.mirino .etichetta-fuoco { opacity: 1; transform: none; transition: none; }
+  .quadro.scruta img { transform: none; transition: none; }
+  .quadro.scruta .etichetta-fuoco { opacity: 1; transform: none; transition: none; }
 }
 </style>
 </head>
@@ -667,8 +667,8 @@ body {
     <nav class="navigazione">
       <a class="voce" href="#programmi" data-i18n="nav.programmi">Programmi</a>
       <a class="voce" href="#vedere" data-i18n="nav.vedere">Schermate</a>
-      <a class="voce" href="#ufficio" data-i18n="nav.ufficio">Per l&rsquo;ufficio</a>
       <a class="voce" href="#funziona" data-i18n="nav.funziona">Come funziona</a>
+      <a class="voce" href="#ufficio" data-i18n="nav.ufficio">Per l&rsquo;ufficio</a>
       <div class="lingua">
         <button class="lingua-tasto" id="linguaTasto" aria-haspopup="true" aria-expanded="false">
           <span id="linguaBandiera"></span><span id="linguaSigla">IT</span>
@@ -1037,7 +1037,7 @@ body {
             <span class="segno-piccolo" data-i18n="vetr1.s3">Squadre schierate</span>
           </div>
         </div>
-        <div class="quadro mirino" style="--z:1.4; --sx:-8%; --sy:1.9%; --fx:.36; --fy:.10; --fw:.44; --fh:.76">
+        <div class="quadro scruta" style="--z:1.4; --sx:-8%; --sy:1.9%; --fx:.36; --fy:.10; --fw:.44; --fh:.76">
           <img src="img/sargest-3d.jpg" alt="Vista tridimensionale della mappa con le squadre schierate" loading="lazy" width="1280" height="696">
           <div class="fuoco"><i></i><i></i><i></i><i></i></div>
           <span class="etichetta-fuoco" data-i18n="gall.f1">Zone, segnaposti e campo base</span>
@@ -1055,7 +1055,7 @@ body {
             <span class="segno-piccolo" data-i18n="vetr2.s3">Gestori delle risorse</span>
           </div>
         </div>
-        <div class="quadro mirino" style="--z:1.67; --sx:-11%; --sy:-15%; --fx:.375; --fy:.345; --fw:.47; --fh:.62">
+        <div class="quadro scruta" style="--z:1.67; --sx:-11%; --sy:-15%; --fx:.375; --fy:.345; --fw:.47; --fh:.62">
           <img src="img/sargest-sessione.jpg" alt="Composizione delle squadre con le persone e le risorse" loading="lazy" width="1280" height="696">
           <div class="fuoco"><i></i><i></i><i></i><i></i></div>
           <span class="etichetta-fuoco" data-i18n="gall.f2">Le squadre, con chi c&rsquo;&egrave; dentro</span>
@@ -1073,7 +1073,7 @@ body {
             <span class="segno-piccolo" data-i18n="vetr3.s3">Tracce percorse</span>
           </div>
         </div>
-        <div class="quadro mirino" style="--z:1.9; --sx:23.7%; --sy:-18%; --fx:.01; --fy:.40; --fw:.33; --fh:.52">
+        <div class="quadro scruta" style="--z:1.9; --sx:23.7%; --sy:-18%; --fx:.01; --fy:.40; --fw:.33; --fh:.52">
           <img src="img/sardroid-server.jpg" alt="Elenco dei dispositivi sul terreno e mappa" loading="lazy" width="1280" height="744">
           <div class="fuoco"><i></i><i></i><i></i><i></i></div>
           <span class="etichetta-fuoco" data-i18n="gall.f3">Posizione, quota, carica</span>
@@ -1097,6 +1097,64 @@ body {
         </div>
       </div>
 
+    </div>
+  </div>
+</section>
+
+
+<section class="sezione" id="funziona">
+  <div class="riga">
+    <div class="intestazione entra">
+      <p class="etichetta" data-i18n="funz.etichetta">Come funziona</p>
+      <h2 data-i18n="funz.titolo">Quattro passi, nessuna configurazione da esperti</h2>
+      <p data-i18n="funz.occhiello">Non servono server in rete, abbonamenti o account. Il computer al campo base &egrave; il centro di tutto.</p>
+    </div>
+
+    <div class="passi">
+      <div class="passo entra">
+        <h4 data-i18n="passo1.titolo">Si avvia il programma</h4>
+        <p data-i18n="passo1.testo">Su un computer qualsiasi al campo base. Si apre da solo nel browser, senza installare nient&rsquo;altro.</p>
+      </div>
+      <div class="passo entra">
+        <h4 data-i18n="passo2.titolo">I telefoni si collegano</h4>
+        <p data-i18n="passo2.testo">Inquadrando un codice mostrato dal programma. Nessun indirizzo da digitare, nessuna password da ricordare.</p>
+      </div>
+      <div class="passo entra">
+        <h4 data-i18n="passo3.titolo">Le persone si registrano</h4>
+        <p data-i18n="passo3.testo">Dal proprio telefono, inquadrando un codice. Non serve installare nulla: basta il browser.</p>
+      </div>
+      <div class="passo entra">
+        <h4 data-i18n="passo4.titolo">Si vede tutto sulla mappa</h4>
+        <p data-i18n="passo4.testo">Chi c&rsquo;&egrave;, dove sono le squadre, cosa hanno gi&agrave; battuto. Aggiornato mentre succede.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sezione">
+  <div class="riga">
+    <div class="intestazione entra">
+      <p class="etichetta" data-i18n="numeri.etichetta">A che punto siamo</p>
+      <h2 data-i18n="numeri.titolo">Software vivo, non un prototipo</h2>
+      <p data-i18n="numeri.occhiello">Aggiornato di continuo, con le correzioni che arrivano da chi lo usa davvero.</p>
+    </div>
+    <div class="cifre">
+      <div class="cifra entra">
+        <div class="numero" data-conta="30" data-coda="">0</div>
+        <p class="didascalia" data-i18n="numeri.rilasci">versioni pubblicate fra i due programmi</p>
+      </div>
+      <div class="cifra entra">
+        <div class="numero" data-conta="3" data-coda="">0</div>
+        <p class="didascalia" data-i18n="numeri.lingue">lingue: italiano, inglese, spagnolo</p>
+      </div>
+      <div class="cifra entra">
+        <div class="numero" data-conta="4" data-coda="">0</div>
+        <p class="didascalia" data-i18n="numeri.programmi">programmi, due per computer e due per telefono</p>
+      </div>
+      <div class="cifra entra">
+        <div class="numero" data-conta="0" data-coda="&euro;">0</div>
+        <p class="didascalia" data-i18n="numeri.costo">quanto costano, senza abbonamenti n&eacute; account</p>
+      </div>
     </div>
   </div>
 </section>
@@ -1229,63 +1287,6 @@ body {
     </div>
 
     <p class="nota-chiusa entra" data-i18n="uff.chiusa">Software interno, non in vendita n&eacute; distribuito. Le schermate usano dati inventati.</p>
-  </div>
-</section>
-
-<section class="sezione" id="funziona">
-  <div class="riga">
-    <div class="intestazione entra">
-      <p class="etichetta" data-i18n="funz.etichetta">Come funziona</p>
-      <h2 data-i18n="funz.titolo">Quattro passi, nessuna configurazione da esperti</h2>
-      <p data-i18n="funz.occhiello">Non servono server in rete, abbonamenti o account. Il computer al campo base &egrave; il centro di tutto.</p>
-    </div>
-
-    <div class="passi">
-      <div class="passo entra">
-        <h4 data-i18n="passo1.titolo">Si avvia il programma</h4>
-        <p data-i18n="passo1.testo">Su un computer qualsiasi al campo base. Si apre da solo nel browser, senza installare nient&rsquo;altro.</p>
-      </div>
-      <div class="passo entra">
-        <h4 data-i18n="passo2.titolo">I telefoni si collegano</h4>
-        <p data-i18n="passo2.testo">Inquadrando un codice mostrato dal programma. Nessun indirizzo da digitare, nessuna password da ricordare.</p>
-      </div>
-      <div class="passo entra">
-        <h4 data-i18n="passo3.titolo">Le persone si registrano</h4>
-        <p data-i18n="passo3.testo">Dal proprio telefono, inquadrando un codice. Non serve installare nulla: basta il browser.</p>
-      </div>
-      <div class="passo entra">
-        <h4 data-i18n="passo4.titolo">Si vede tutto sulla mappa</h4>
-        <p data-i18n="passo4.testo">Chi c&rsquo;&egrave;, dove sono le squadre, cosa hanno gi&agrave; battuto. Aggiornato mentre succede.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="sezione">
-  <div class="riga">
-    <div class="intestazione entra">
-      <p class="etichetta" data-i18n="numeri.etichetta">A che punto siamo</p>
-      <h2 data-i18n="numeri.titolo">Software vivo, non un prototipo</h2>
-      <p data-i18n="numeri.occhiello">Aggiornato di continuo, con le correzioni che arrivano da chi lo usa davvero.</p>
-    </div>
-    <div class="cifre">
-      <div class="cifra entra">
-        <div class="numero" data-conta="30" data-coda="">0</div>
-        <p class="didascalia" data-i18n="numeri.rilasci">versioni pubblicate fra i due programmi</p>
-      </div>
-      <div class="cifra entra">
-        <div class="numero" data-conta="3" data-coda="">0</div>
-        <p class="didascalia" data-i18n="numeri.lingue">lingue: italiano, inglese, spagnolo</p>
-      </div>
-      <div class="cifra entra">
-        <div class="numero" data-conta="4" data-coda="">0</div>
-        <p class="didascalia" data-i18n="numeri.programmi">programmi, due per computer e due per telefono</p>
-      </div>
-      <div class="cifra entra">
-        <div class="numero" data-conta="0" data-coda="&euro;">0</div>
-        <p class="didascalia" data-i18n="numeri.costo">quanto costano, senza abbonamenti n&eacute; account</p>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -1837,9 +1838,9 @@ function applica(lg) {
   });
 })();
 
-/* ---------- galleria: prima il mirino, poi l'avvicinamento ---------- */
-(function mirino() {
-  const quadri = document.querySelectorAll('.quadro.mirino');
+/* ---------- galleria: l'immagine si avvicina al dettaglio ---------- */
+(function scruta() {
+  const quadri = document.querySelectorAll('.quadro.scruta');
   if (!quadri.length) return;
   const parti = function (q) {
     if (q.dataset.partito) return;
