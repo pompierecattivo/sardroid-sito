@@ -257,6 +257,43 @@ body {
 .avviso p { margin: 0; font-size: 15.5px; color: var(--chiaro); }
 .avviso p + p { margin-top: 9px; color: var(--nebbia); }
 
+/* ---------- il gruppo Telegram ----------
+   Una scheda sola, costruita come .avviso ma in azzurro invece che
+   in ambra: l'azzurro e' gia' nella tavolozza (--azzurro) ed e'
+   anche il colore di Telegram, quindi non c'e' nessun colore nuovo
+   da inventare e la scheda si distingue dall'avviso che la segue.
+   Tre colonne: il segno, il testo, il tasto. Sotto i 760px le
+   colonne diventano righe, come nel resto della pagina.  */
+.telegram {
+  background: rgba(74,158,255,.07);
+  border: 1px solid rgba(74,158,255,.24);
+  border-radius: 13px; padding: 26px 28px;
+  display: flex; gap: 22px; align-items: center;
+}
+/*  Il segno in cima, non al centro: il testo e' alto tre blocchi di
+    misura diversa, e un aeroplanino centrato verticalmente finiva a
+    mezz'aria accanto alla seconda riga. Il piccolo scostamento lo
+    allinea alla riga dell'etichetta.  */
+.telegram-segno { color: var(--azzurro); flex: none; line-height: 0; align-self: flex-start; margin-top: 4px; }
+.telegram-testo { flex: 1; min-width: 0; }
+.telegram-testo .etichetta { color: var(--azzurro); }
+.telegram-testo h2 {
+  font-size: clamp(21px, 2.4vw, 26px); line-height: 1.2;
+  letter-spacing: -.015em; margin: 0 0 9px; color: var(--bianco);
+}
+.telegram-testo p { margin: 0; font-size: 15.5px; color: var(--chiaro); }
+.telegram-nota { margin-top: 10px !important; font-size: 14.5px !important; color: var(--nebbia) !important; }
+.telegram-nota strong { color: var(--azzurro); font-weight: 600; }
+.telegram-tasto {
+  flex: none;
+  background: var(--azzurro); color: #07121f; border-color: var(--azzurro);
+}
+.telegram-tasto:hover { background: #6cb0ff; border-color: #6cb0ff; }
+@media (max-width: 760px) {
+  .telegram { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .telegram-tasto { width: 100%; justify-content: center; }
+}
+
 /* ---------- chiusura ---------- */
 .chiusura { border-top: 1px solid var(--grafite); padding: 44px 0 56px; }
 .chiusura .riga {
@@ -669,6 +706,7 @@ body {
       <a class="voce" href="#vedere" data-i18n="nav.vedere">Schermate</a>
       <a class="voce" href="#funziona" data-i18n="nav.funziona">Come funziona</a>
       <a class="voce" href="#ufficio" data-i18n="nav.ufficio">Per l&rsquo;ufficio</a>
+        <a class="voce" href="#comunita" data-i18n="nav.comunita">Comunit&agrave;</a>
       <div class="lingua">
         <button class="lingua-tasto" id="linguaTasto" aria-haspopup="true" aria-expanded="false">
           <span id="linguaBandiera"></span><span id="linguaSigla">IT</span>
@@ -1290,6 +1328,36 @@ body {
   </div>
 </section>
 
+<!--  IL GRUPPO TELEGRAM.
+      C'era sul vecchio sito Google Sites, in cima alla home, come
+      un annuncio: "NOVITA' !!!!! Unisciti al GRUPPO TELEGRAM di
+      SARDROID". Qui non e' piu' una novita' - il gruppo esiste da
+      tempo - quindi non si annuncia: si offre, dopo che chi legge
+      ha visto cosa fanno i programmi e come si usano. Chi arriva
+      fin qui ha gia' deciso se la cosa lo riguarda.
+      Il canale "mbtiles" e' l'unica cosa concreta che il vecchio
+      sito diceva del gruppo, e resta: dice cosa ci si trova
+      davvero, invece di un generico "unisciti".
+      Scritto il 27 dicembre 2026. -->
+<section class="sezione" id="comunita">
+  <div class="riga">
+    <div class="telegram entra">
+      <div class="telegram-segno" aria-hidden="true">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M21.9 4.3 18.6 19.9c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1L18.1 6c.4-.4-.1-.6-.6-.2L7.1 12.4 2.2 10.9c-1.1-.3-1.1-1 .2-1.5l19-7.3c.9-.3 1.7.2 1.4 1.6z"/>
+        </svg>
+      </div>
+      <div class="telegram-testo">
+        <p class="etichetta" data-i18n="tg.etichetta">La comunit&agrave;</p>
+        <h2 data-i18n="tg.titolo">C&rsquo;&egrave; un gruppo Telegram</h2>
+        <p data-i18n="tg.occhiello">Per chiedere, segnalare un difetto, capire se una cosa si pu&ograve; fare. Lo leggo io, e risponde anche chi i programmi li usa sul campo.</p>
+        <p class="telegram-nota" data-i18n-html="tg.mbtiles">Dentro c&rsquo;&egrave; un canale <strong>mbtiles</strong>, dove ci si scambia piccole mappe da portarsi dietro: si caricano sia nel server sia sul telefono, e funzionano senza rete. Anche vecchie mappe storiche georeferenziate, per camminare nel presente guardando il passato.</p>
+      </div>
+      <a class="tasto primario telegram-tasto" href="https://t.me/+DLgpXJYGKoc5MmQ0" target="_blank" rel="noopener" data-i18n="tg.entra">Entra nel gruppo</a>
+    </div>
+  </div>
+</section>
+
 <section class="sezione">
   <div class="riga">
     <div class="avviso entra">
@@ -1326,6 +1394,7 @@ body {
       <h5 data-i18n="pie.contatti">Contatti</h5>
       <a href="mailto:sardroid.dev@gmail.com">sardroid.dev@gmail.com</a>
       <a href="https://github.com/pompierecattivo">GitHub</a>
+      <a href="https://t.me/+DLgpXJYGKoc5MmQ0" target="_blank" rel="noopener">Telegram</a>
     </div>
     <div class="coda">
       <span data-i18n="pie.chiusa">SARDroid &mdash; strumenti liberi per chi cerca e soccorre.</span>
@@ -1338,6 +1407,12 @@ body {
 const VOCI = {
   it: {
     'nav.programmi': 'Programmi',
+    'nav.comunita': 'Comunit\u00e0',
+    'tg.etichetta': 'La comunit\u00e0',
+    'tg.titolo': 'C\u2019\u00e8 un gruppo Telegram',
+    'tg.occhiello': 'Per chiedere, segnalare un difetto, capire se una cosa si pu\u00f2 fare. Lo leggo io, e risponde anche chi i programmi li usa sul campo.',
+    'tg.mbtiles': 'Dentro c\u2019\u00e8 un canale <strong>mbtiles</strong>, dove ci si scambia piccole mappe da portarsi dietro: si caricano sia nel server sia sul telefono, e funzionano senza rete. Anche vecchie mappe storiche georeferenziate, per camminare nel presente guardando il passato.',
+    'tg.entra': 'Entra nel gruppo',
     'nav.vedere': 'Schermate',
     'nav.ufficio': 'Per l\u2019ufficio',
     'apertura.rimando': 'E pi\u00f9 sotto: il software che ho scritto per la sala operativa dove lavoro',
@@ -1474,6 +1549,12 @@ const VOCI = {
   },
   en: {
     'nav.programmi': 'Programs',
+    'nav.comunita': 'Community',
+    'tg.etichetta': 'The community',
+    'tg.titolo': 'There\u2019s a Telegram group',
+    'tg.occhiello': 'To ask, report a fault, or find out whether something can be done. I read it, and so do the people who use these programs in the field.',
+    'tg.mbtiles': 'Inside there\u2019s an <strong>mbtiles</strong> channel, where people share small maps to carry with them: they load into both the server and the phone, and work with no network. Old georeferenced historical maps too, to walk the present while looking at the past.',
+    'tg.entra': 'Join the group',
     'nav.vedere': 'Screenshots',
     'nav.ufficio': 'For the office',
     'apertura.rimando': 'And further down: the software I wrote for the control room where I work',
@@ -1610,6 +1691,12 @@ const VOCI = {
   },
   es: {
     'nav.programmi': 'Programas',
+    'nav.comunita': 'Comunidad',
+    'tg.etichetta': 'La comunidad',
+    'tg.titolo': 'Hay un grupo de Telegram',
+    'tg.occhiello': 'Para preguntar, avisar de un fallo o saber si algo se puede hacer. Lo leo yo, y responde tambi\u00e9n quien usa los programas sobre el terreno.',
+    'tg.mbtiles': 'Dentro hay un canal <strong>mbtiles</strong>, donde se intercambian peque\u00f1os mapas para llevar encima: se cargan tanto en el servidor como en el tel\u00e9fono, y funcionan sin red. Tambi\u00e9n mapas hist\u00f3ricos georreferenciados, para caminar por el presente mirando el pasado.',
+    'tg.entra': 'Entrar en el grupo',
     'nav.vedere': 'Pantallas',
     'nav.ufficio': 'Para la oficina',
     'apertura.rimando': 'Y m\u00e1s abajo: el software que he escrito para la sala operativa donde trabajo',
